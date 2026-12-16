@@ -611,7 +611,7 @@ export default function ProfilePage() {
               <li>• Progress, notes, resumes, chats, and applications are scoped to your user account.</li>
               <li>• Admin tools are restricted to accounts with the admin flag.</li>
               <li>• Resume files are parsed in the backend and are not sent to third parties by default.</li>
-              <li>• Career content, internship listings, and resource links are prototype data — verify before acting.</li>
+              <li>• Career content, internship listings, and resource links are guidance — verify before acting.</li>
             </ul>
           </section>
 

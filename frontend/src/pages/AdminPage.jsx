@@ -410,19 +410,31 @@ export default function AdminPage() {
                     <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                       <p className="text-[10px] uppercase tracking-wider text-slate-500">Email</p>
                       <p className="mt-1 text-xs font-semibold text-slate-200">
-                        {summary.integrations.email === 'smtp' ? 'SMTP configured' : 'Demo OTP'}
+                        {summary.integrations.email === 'smtp'
+                          ? 'SMTP configured'
+                          : summary.integrations.email === 'demo'
+                            ? 'Demo OTP'
+                            : 'Not configured'}
                       </p>
                     </div>
                     <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                       <p className="text-[10px] uppercase tracking-wider text-slate-500">AI</p>
                       <p className="mt-1 text-xs font-semibold text-slate-200">
-                        {summary.integrations.ai === 'live' ? 'Live model' : 'Demo responses'}
+                        {summary.integrations.ai === 'live'
+                          ? 'Live model'
+                          : summary.integrations.ai === 'demo'
+                            ? 'Demo responses'
+                            : 'Not configured'}
                       </p>
                     </div>
                     <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                       <p className="text-[10px] uppercase tracking-wider text-slate-500">Internships</p>
                       <p className="mt-1 text-xs font-semibold text-slate-200">
-                        {summary.integrations.internship_feed === 'live' ? 'Live feed' : 'Demo listings'}
+                        {summary.integrations.internship_feed === 'live'
+                          ? 'Live feed'
+                          : summary.integrations.internship_feed === 'demo'
+                            ? 'Demo listings'
+                            : 'Not configured'}
                       </p>
                     </div>
                   </div>
@@ -445,8 +457,8 @@ export default function AdminPage() {
                     <p className="text-xs text-slate-500">No sync runs yet.</p>
                   )}
                   <InfoNote className="mt-3">
-                    Demo refresh re-marks verified demo listings. A live feed only syncs when a permitted API is
-                    configured and requires the admin trigger.
+                    A live feed only syncs when a permitted API is configured and requires the admin trigger.
+                    Demo refresh (when demo mode is enabled) re-marks verified demo listings.
                   </InfoNote>
                 </section>
               </div>
@@ -550,7 +562,16 @@ export default function AdminPage() {
                   <div key={source.source} className="card card-pad">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-sm font-semibold text-white">{source.source}</h3>
-                      <DemoBadge variant="slate" label={summary.integrations.internship_feed === 'live' ? 'Live feed' : 'Demo'} />
+                      <DemoBadge
+                        variant="slate"
+                        label={
+                          summary.integrations.internship_feed === 'live'
+                            ? 'Live feed'
+                            : summary.integrations.internship_feed === 'demo'
+                              ? 'Demo'
+                              : 'Not configured'
+                        }
+                      />
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-1.5 text-xs text-slate-400">
                       <span>Total: <strong className="text-slate-200">{source.total}</strong></span>
@@ -590,7 +611,9 @@ export default function AdminPage() {
                     <p className="mt-1 text-xs text-slate-400">
                       {summary.integrations.internship_feed === 'live'
                         ? 'A live feed is configured. Refresh pulls permitted listings and logs the result.'
-                        : 'No live feed is configured. Refresh updates demo listing verification dates and writes a log entry.'}
+                        : summary.integrations.internship_feed === 'demo'
+                          ? 'No live feed is configured. Refresh updates demo listing verification dates and writes a log entry.'
+                          : 'No live feed is configured. Set INTERNSHIP_API_URL to enable syncing; refresh will return an error.'}
                     </p>
                   </div>
                   <button type="button" className="btn btn-primary" onClick={runSync} disabled={syncing}>

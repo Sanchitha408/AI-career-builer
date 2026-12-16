@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from .. import config
 from ..auth import get_current_user
 from ..database import get_db
 from ..models import Application, Internship, User
@@ -49,7 +50,10 @@ def list_internships(
     levels = skill_map(profile.skills)
     apps = _app_map(db, user.id)
 
-    items = db.query(Internship).filter(Internship.verified.is_(True)).all()
+    base_query = db.query(Internship).filter(Internship.verified.is_(True))
+    if not config.DEMO_MODE:
+        base_query = base_query.filter(Internship.demo.is_(False))
+    items = base_query.all()
     if domain:
         items = [i for i in items if i.domain == domain]
     if source:
@@ -82,7 +86,10 @@ def list_internships(
             i.get("deadline") or "9999-12-31",
         )
     )
-    sources = sorted({i.source for i in db.query(Internship).filter(Internship.verified.is_(True)).all()})
+    source_query = db.query(Internship).filter(Internship.verified.is_(True))
+    if not config.DEMO_MODE:
+        source_query = source_query.filter(Internship.demo.is_(False))
+    sources = sorted({i.source for i in source_query.all()})
     return {
         "items": serialized,
         "total": len(serialized),
@@ -94,8 +101,16 @@ def list_internships(
             "Expired and closed roles remain in history. Listings with no published deadline "
             "stay visible but are flagged for manual confirmation."
         ),
-        "demo": True,
-        "note": "Demo listings until a permitted live internship feed is configured. Apply on the employer site.",
+        "demo": config.DEMO_MODE,
+        "note": (
+            "Curated demo listings. Apply on the employer site."
+            if config.DEMO_MODE
+            else (
+                "Live listings from the configured internship feed. Apply on the employer site."
+                if config.INTERNSHIP_API_CONFIGURED
+                else "No live internship feed is configured."
+            )
+        ),
     }
 
 
@@ -109,6 +124,8 @@ def get_internship(
     if item is None:
         raise HTTPException(status_code=404, detail="Internship not found.")
     if not item.verified and not user.is_admin:
+        raise HTTPException(status_code=404, detail="Internship not found.")
+    if item.demo and not config.DEMO_MODE and not user.is_admin:
         raise HTTPException(status_code=404, detail="Internship not found.")
     profile = ensure_profile(user, db)
     data = serialize_internship(item, skill_map(profile.skills))

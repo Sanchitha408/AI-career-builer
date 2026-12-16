@@ -170,7 +170,7 @@ export default function ExplorerPage() {
           </div>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Showing {filtered.length} of {roles.length} curated roles. Content is prototype data — validate details with
+          Showing {filtered.length} of {roles.length} curated roles. Content is guidance — validate details with
           real job postings.
         </p>
       </section>
@@ -387,7 +387,7 @@ export default function ExplorerPage() {
             </section>
 
             <InfoNote>
-              Role content is curated prototype information. Requirements vary by employer and region — always check
+              Role content is curated career information. Requirements vary by employer and region — always check
               live postings. Estimated learning hours are indicative.
             </InfoNote>
           </div>

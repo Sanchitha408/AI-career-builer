@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { initials, useAuth } from '../context/AuthContext.jsx';
+import { DEMO_MODE } from '../lib/mode.js';
 import { DemoBadge } from './ui.jsx';
 
 const GROUPS = [
@@ -141,15 +142,17 @@ function NavContent({ onNavigate }) {
         )}
       </nav>
       <div className="border-t border-slate-800/80 px-4 py-4">
-        <div className="mb-3 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-          <div className="mb-1.5 flex items-center gap-2">
-            <DemoBadge />
-            <span className="text-[10px] text-slate-500">Prototype</span>
+        {DEMO_MODE && (
+          <div className="mb-3 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+            <div className="mb-1.5 flex items-center gap-2">
+              <DemoBadge />
+              <span className="text-[10px] text-slate-500">Demo mode</span>
+            </div>
+            <p className="text-[11px] leading-relaxed text-slate-500">
+              Curated demo content until live email, AI, and internship feeds are configured.
+            </p>
           </div>
-          <p className="text-[11px] leading-relaxed text-slate-500">
-            Curated demo content until live email, AI, and internship feeds are configured.
-          </p>
-        </div>
+        )}
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-xs font-bold text-indigo-200 ring-1 ring-indigo-500/30">
             {initials(user?.full_name)}
@@ -232,7 +235,7 @@ export default function AppLayout() {
             <div className="ml-auto flex items-center gap-2">
               <span className="hidden items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/70 px-2.5 py-1 text-[10px] font-medium text-slate-400 sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Local prototype
+                {DEMO_MODE ? 'Demo mode' : 'Production'}
               </span>
               <div className="relative">
                 <button

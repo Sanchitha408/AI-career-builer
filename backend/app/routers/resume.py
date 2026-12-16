@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
+from ..ai_service import AIServiceError
 from ..auth import get_current_user
 from ..database import get_db
 from ..models import ResumeAnalysis, User
@@ -54,7 +55,10 @@ async def analyze(
         resume_text = resume_text[:60_000]
         warnings.append("Only the first 60,000 characters were analysed.")
 
-    analysis = analyze_resume(resume_text, target_role, job_description, warnings)
+    try:
+        analysis = analyze_resume(resume_text, target_role, job_description, warnings)
+    except AIServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
     row = ResumeAnalysis(
         user_id=user.id,
         filename=filename[:255],

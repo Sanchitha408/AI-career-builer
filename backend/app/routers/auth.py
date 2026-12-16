@@ -29,6 +29,22 @@ def _auth_payload(user: User, db: Session) -> dict:
     }
 
 
+def _otp_response(otp: dict, message: str, email: str, purpose: str) -> dict:
+    payload = {
+        "message": message,
+        "email": email,
+        "purpose": purpose,
+        "delivery": otp.get("delivery"),
+        "expires_minutes": config.OTP_EXPIRE_MINUTES,
+        "resend_after_seconds": otp.get("resend_after_seconds", config.OTP_RESEND_COOLDOWN_SECONDS),
+    }
+    # Never expose verification codes outside explicit local demo mode.
+    if config.DEMO_MODE and otp.get("dev_code"):
+        payload["dev_code"] = otp["dev_code"]
+        payload["warning"] = otp.get("warning")
+    return payload
+
+
 @router.post("/register")
 def register(payload: RegisterIn, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == payload.email).first()
@@ -50,15 +66,12 @@ def register(payload: RegisterIn, db: Session = Depends(get_db)):
     db.refresh(user)
     ensure_profile(user, db)
     otp = create_otp(db, user.email, "signup")
-    return {
-        "message": "Account created. Verify your email to continue.",
-        "email": user.email,
-        "purpose": "signup",
-        "delivery": otp.get("delivery"),
-        "dev_code": otp.get("dev_code"),
-        "warning": otp.get("warning"),
-        "expires_minutes": config.OTP_EXPIRE_MINUTES,
-    }
+    return _otp_response(
+        otp,
+        "Account created. Verify your email to continue.",
+        user.email,
+        "signup",
+    )
 
 
 @router.post("/request-otp")
@@ -92,15 +105,12 @@ def request_otp(payload: OTPRequestIn, db: Session = Depends(get_db)):
             }
 
     otp = create_otp(db, payload.email, payload.purpose)
-    return {
-        "message": "Verification code sent.",
-        "email": payload.email,
-        "purpose": payload.purpose,
-        "delivery": otp.get("delivery"),
-        "dev_code": otp.get("dev_code"),
-        "warning": otp.get("warning"),
-        "expires_minutes": config.OTP_EXPIRE_MINUTES,
-    }
+    return _otp_response(otp, "Verification code sent.", payload.email, payload.purpose)
+
+
+@router.post("/resend-otp")
+def resend_otp(payload: OTPRequestIn, db: Session = Depends(get_db)):
+    return request_otp(payload, db)
 
 
 @router.post("/verify-otp")

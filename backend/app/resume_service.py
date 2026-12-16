@@ -1,12 +1,17 @@
-"""Resume parsing and heuristic analysis. No AI is required; nothing here
-fabricates experience. PDFs and DOCX files are parsed when readable."""
+"""Resume parsing and analysis. Uses the configured AI provider when available
+for extra review suggestions, with a deterministic heuristic baseline. Nothing
+here fabricates experience. PDFs and DOCX files are parsed when readable."""
 import io
+import logging
 import re
 
 from pypdf import PdfReader
 from docx import Document
 
-from . import catalog
+from . import catalog, config
+from .ai_service import AIServiceError, call_live_ai, parse_json_response
+
+logger = logging.getLogger("skillbridge.resume")
 
 STOPWORDS = {
     "about", "after", "also", "and", "are", "because", "been", "before", "being",
@@ -145,6 +150,30 @@ def _jd_keywords(job_description: str) -> list[str]:
     return [token for token, _ in ranked[:12]]
 
 
+def _ai_resume_review(text: str, target_role: str, job_description: str, analysis: dict) -> dict:
+    prompt = (
+        f"Target role: {analysis.get('target_role') or target_role or 'not specified'}.\n"
+        f"Job description: {(job_description or '')[:3000] or 'not provided'}.\n"
+        f"Heuristic scores: {analysis.get('scores')}.\n\n"
+        "Review the resume below and return strict JSON only: "
+        '{"summary": "2-3 truthful sentences on strengths and gaps", '
+        '"suggestions": ["up to 6 specific, actionable edits"]}. '
+        "Never invent experience, skills, employers, or metrics. Only suggest truthful clarity improvements.\n\n"
+        f"RESUME:\n{text[:12000]}"
+    )
+    raw = call_live_ai(
+        "You are a careful resume reviewer. Return valid JSON only, no prose.",
+        [{"role": "user", "content": prompt}],
+        max_tokens=1000,
+    )
+    data = parse_json_response(raw)
+    if not isinstance(data, dict):
+        raise ValueError("AI provider returned an unexpected resume review payload.")
+    suggestions = [str(item).strip() for item in (data.get("suggestions") or []) if str(item).strip()][:6]
+    summary = str(data.get("summary") or "").strip()
+    return {"summary": summary, "suggestions": suggestions}
+
+
 def analyze_resume(text: str, target_role: str, job_description: str = "", parse_warnings=None) -> dict:
     parse_warnings = list(parse_warnings or [])
     text = (text or "").strip()
@@ -258,7 +287,7 @@ def analyze_resume(text: str, target_role: str, job_description: str = "", parse
     if not suggestions:
         suggestions.append("Keep the resume focused on evidence: what you did, how, and what changed as a result.")
 
-    return {
+    result = {
         "scores": {
             "overall": max(0, min(100, overall)),
             "keywords": keyword_score,
@@ -289,8 +318,37 @@ def analyze_resume(text: str, target_role: str, job_description: str = "", parse
         "suggestions": suggestions[:8],
         "disclaimer": DISCLAIMER,
         "target_role": role["title"] if role else target_role,
-        "demo": True,
+        "demo": config.DEMO_MODE,
+        "provider": "heuristic",
     }
+
+    if config.AI_CONFIGURED:
+        try:
+            enhanced = _ai_resume_review(text, target_role, job_description, result)
+            if enhanced.get("summary"):
+                result["ai_summary"] = enhanced["summary"]
+            if enhanced.get("suggestions"):
+                merged = []
+                for item in enhanced["suggestions"] + result["suggestions"]:
+                    if item not in merged:
+                        merged.append(item)
+                result["suggestions"] = merged[:8]
+            result["provider"] = "live"
+            result["demo"] = False
+            result["disclaimer"] = (
+                "Scores are heuristic text-pattern estimates, while suggestions may include AI-assisted review. "
+                "Not hiring predictions. Never add qualifications, skills, or achievements you do not have."
+            )
+        except Exception as exc:  # pragma: no cover - external provider
+            if not config.DEMO_MODE:
+                if isinstance(exc, AIServiceError):
+                    raise
+                raise AIServiceError(
+                    "AI resume review failed. Check the AI provider configuration.", 502
+                ) from exc
+            logger.warning("AI resume review failed, using heuristic analysis only: %s", exc)
+
+    return result
 
 
 def export_report(analysis: dict, filename: str = "") -> str:

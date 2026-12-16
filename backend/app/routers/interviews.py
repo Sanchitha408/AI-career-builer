@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from .. import catalog
+from .. import catalog, config
+from ..ai_service import AIServiceError
 from ..auth import get_current_user
 from ..database import get_db
 from ..interview_service import DISCLAIMER, evaluate_session, generate_questions
@@ -35,7 +36,10 @@ def start(
     role = catalog.resolve_role(payload.role)
     if role is None:
         raise HTTPException(status_code=404, detail="Unknown role. Choose a role from Career Explorer.")
-    questions = generate_questions(role["slug"], payload.difficulty)
+    try:
+        questions = generate_questions(role["slug"], payload.difficulty)
+    except AIServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
     row = InterviewSession(
         user_id=user.id,
         role=role["slug"],
@@ -56,8 +60,9 @@ def start(
         "difficulty": payload.difficulty,
         "questions": questions,
         "status": row.status,
-        "disclaimer": "Questions are generated from the curated role profile; treat them as practice, not a real interview.",
-        "demo": True,
+        "disclaimer": "Questions are practice material, not a real interview.",
+        "demo": config.DEMO_MODE and not config.AI_CONFIGURED,
+        "provider": "live" if config.AI_CONFIGURED else "heuristic",
     }
 
 
@@ -76,7 +81,10 @@ def submit(
     if row is None:
         raise HTTPException(status_code=404, detail="Interview session not found.")
     answers = [answer.model_dump() for answer in payload.answers]
-    feedback = evaluate_session(row.questions or [], answers)
+    try:
+        feedback = evaluate_session(row.questions or [], answers)
+    except AIServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
     row.answers = answers
     row.feedback = feedback
     row.score = feedback["score"]
@@ -90,7 +98,8 @@ def submit(
         "score": row.score,
         "feedback": feedback,
         "status": row.status,
-        "disclaimer": DISCLAIMER,
+        "disclaimer": feedback.get("disclaimer", DISCLAIMER),
+        "demo": feedback.get("demo", config.DEMO_MODE),
     }
 
 

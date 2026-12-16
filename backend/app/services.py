@@ -6,7 +6,7 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from . import catalog
+from . import catalog, config
 from .models import Application, Internship, InterviewSession, ResumeAnalysis, RoadmapProgress, User
 from .utils import internship_state, serialize_internship, skill_map
 
@@ -136,7 +136,7 @@ def run_assessment(answers: dict) -> dict:
             "Careers are broad: talk to people doing the work, try small projects, and revisit "
             "your direction as your interests develop."
         ),
-        "demo": True,
+        "demo": config.DEMO_MODE,
         "generated_at": date.today().isoformat(),
     }
 
@@ -445,7 +445,7 @@ def build_roadmap(
         "resume_item": resume_item,
         "greeting": f"Welcome back{', ' + user_name if user_name else ''}.",
         "disclaimer": DISCLAIMER,
-        "demo": True,
+        "demo": config.DEMO_MODE,
     }
     return roadmap
 
@@ -592,7 +592,7 @@ def simulate(
         "skill_coverage_percent": gap["coverage_percent"],
         "recommended_route": "balanced",
         "disclaimer": DISCLAIMER,
-        "demo": True,
+        "demo": config.DEMO_MODE,
     }
 
 
@@ -710,7 +710,10 @@ def compute_readiness(
 
 
 def active_internships(db: Session) -> list[Internship]:
-    items = db.query(Internship).filter(Internship.verified.is_(True)).all()
+    query = db.query(Internship).filter(Internship.verified.is_(True))
+    if not config.DEMO_MODE:
+        query = query.filter(Internship.demo.is_(False))
+    items = query.all()
     return [item for item in items if internship_state(item) == "active"]
 
 
@@ -939,9 +942,12 @@ def build_graph(db: Session, profile) -> dict:
         )
 
     # Internships (verified active listings only)
+    internship_query = db.query(Internship).filter(Internship.verified.is_(True))
+    if not config.DEMO_MODE:
+        internship_query = internship_query.filter(Internship.demo.is_(False))
     internships = [
         item
-        for item in db.query(Internship).filter(Internship.verified.is_(True)).all()
+        for item in internship_query.all()
         if internship_state(item) == "active"
     ][:12]
     for item in internships:
@@ -991,6 +997,6 @@ def build_graph(db: Session, profile) -> dict:
             "internships": len(internships),
             "max_height": max_height,
         },
-        "demo": True,
-        "note": "Curated demo career graph. Live market data can be layered in later.",
+        "demo": config.DEMO_MODE,
+        "note": "Curated career graph. Live market data can be layered in later.",
     }

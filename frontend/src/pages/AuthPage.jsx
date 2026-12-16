@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { Alert, DemoBadge, FullScreenLoader } from '../components/ui.jsx';
+import { DEMO_MODE } from '../lib/mode.js';
 
 const FEATURES = [
   { icon: Compass, title: 'Explore careers', text: 'Interactive graph from interests to skills, roles, projects, and internships.' },
@@ -28,7 +29,7 @@ const FEATURES = [
 const INTEREST_HINTS = ['Data & AI', 'Software', 'Design', 'Product', 'Security', 'Cloud'];
 
 export default function AuthPage() {
-  const { user, initializing, login, register, requestOtp, verifyOtp, resetPassword } = useAuth();
+  const { user, initializing, login, register, requestOtp, resendOtp, verifyOtp, resetPassword } = useAuth();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState('signin');
@@ -42,11 +43,40 @@ export default function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [resendUntil, setResendUntil] = useState(0);
+  const [cooldown, setCooldown] = useState(0);
+
+  useEffect(() => {
+    if (!resendUntil) return undefined;
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((resendUntil - Date.now()) / 1000));
+      setCooldown(remaining);
+      if (remaining <= 0) setResendUntil(0);
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [resendUntil]);
 
   if (initializing) return <FullScreenLoader label="Checking your session…" />;
   if (user) {
     return <Navigate to={user.onboarding_complete ? '/app/dashboard' : '/onboarding'} replace />;
   }
+
+  const startCooldown = (seconds) => {
+    const duration = Math.max(0, Number(seconds) || 0);
+    if (!duration) return;
+    setResendUntil(Date.now() + duration * 1000);
+    setCooldown(duration);
+  };
+
+  const applyOtpResponse = (data, purpose, message) => {
+    setOtpInfo({ ...data, purpose });
+    if (DEMO_MODE && data.dev_code) setOtp(data.dev_code);
+    else setOtp('');
+    if (data.delivery !== 'none') startCooldown(data.resend_after_seconds ?? 60);
+    if (message) setNotice(message);
+  };
 
   const resetState = (nextMode) => {
     setMode(nextMode);
@@ -57,6 +87,8 @@ export default function AuthPage() {
     setError('');
     setNotice('');
     setShowVerify(false);
+    setResendUntil(0);
+    setCooldown(0);
   };
 
   const goAfterAuth = (data) => {
@@ -102,10 +134,13 @@ export default function AuthPage() {
         password: form.password,
         full_name: form.full_name.trim(),
       });
-      setOtpInfo({ ...data, purpose: 'signup' });
+      applyOtpResponse(data, 'signup');
       setStep('otp');
-      if (data.dev_code) setOtp(data.dev_code);
-      setNotice('Verification code sent. Enter it below to activate your account.');
+      setNotice(
+        data.delivery === 'email'
+          ? `Verification code sent to ${data.email || form.email.trim()}. Check your inbox and spam folder.`
+          : 'Verification code generated. Enter it below to activate your account.'
+      );
     } catch (err) {
       setError(err.message);
     } finally {
@@ -138,9 +173,8 @@ export default function AuthPage() {
     setNotice('');
     try {
       const data = await requestOtp({ email: form.email.trim(), purpose: 'reset' });
-      setOtpInfo({ ...data, purpose: 'reset' });
+      applyOtpResponse(data, 'reset');
       setStep('reset');
-      if (data.dev_code) setOtp(data.dev_code);
       setNotice(data.message || 'If the account exists, a code has been sent.');
     } catch (err) {
       setError(err.message);
@@ -177,13 +211,11 @@ export default function AuthPage() {
     setError('');
     try {
       const purpose = otpInfo?.purpose || 'signup';
-      const data = await requestOtp({
+      const data = await resendOtp({
         email: otpInfo?.email || form.email.trim(),
         purpose,
       });
-      setOtpInfo({ ...data, purpose });
-      if (data.dev_code) setOtp(data.dev_code);
-      setNotice('A new verification code has been sent.');
+      applyOtpResponse(data, purpose, 'A new verification code has been sent.');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -196,9 +228,8 @@ export default function AuthPage() {
     setError('');
     try {
       const data = await requestOtp({ email: form.email.trim(), purpose: 'signup' });
-      setOtpInfo({ ...data, purpose: 'signup' });
+      applyOtpResponse(data, 'signup');
       setStep('otp');
-      if (data.dev_code) setOtp(data.dev_code);
       setNotice('Enter the verification code sent to your email.');
     } catch (err) {
       setError(err.message);
@@ -324,33 +355,35 @@ export default function AuthPage() {
         </button>
       </form>
 
-      <div className="mt-5 border-t border-slate-800 pt-4">
-        <div className="mb-2 flex items-center gap-2">
-          <DemoBadge />
-          <span className="text-xs font-semibold text-slate-300">Seeded demo accounts</span>
+      {DEMO_MODE && (
+        <div className="mt-5 border-t border-slate-800 pt-4">
+          <div className="mb-2 flex items-center gap-2">
+            <DemoBadge />
+            <span className="text-xs font-semibold text-slate-300">Seeded demo accounts</span>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm justify-start"
+              onClick={() => demoLogin('student@skillbridge.ai', 'Student@12345')}
+              disabled={busy}
+            >
+              <User className="h-3.5 w-3.5" /> Student demo
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm justify-start"
+              onClick={() => demoLogin('admin@skillbridge.ai', 'Admin@12345')}
+              disabled={busy}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" /> Admin demo
+            </button>
+          </div>
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            Demo credentials are documented in the README and seeded only in demo mode.
+          </p>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm justify-start"
-            onClick={() => demoLogin('student@skillbridge.ai', 'Student@12345')}
-            disabled={busy}
-          >
-            <User className="h-3.5 w-3.5" /> Student demo
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm justify-start"
-            onClick={() => demoLogin('admin@skillbridge.ai', 'Admin@12345')}
-            disabled={busy}
-          >
-            <ShieldCheck className="h-3.5 w-3.5" /> Admin demo
-          </button>
-        </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-          Demo credentials are documented in the README and seeded only on first boot.
-        </p>
-      </div>
+      )}
     </>
   );
 
@@ -359,10 +392,11 @@ export default function AuthPage() {
       <div>
         <p className="text-sm font-semibold text-white">Verify your email</p>
         <p className="mt-1 text-xs text-slate-400">
-          We sent a 6-digit code to <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
+          {otpInfo?.delivery === 'demo' ? 'Demo mode: code generated for ' : 'We sent a 6-digit code to '}
+          <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
         </p>
       </div>
-      {otpInfo?.dev_code && (
+      {DEMO_MODE && otpInfo?.dev_code && (
         <Alert type="warning">
           <div className="flex flex-wrap items-center gap-2">
             <DemoBadge label="Demo OTP" />
@@ -406,8 +440,8 @@ export default function AuthPage() {
         <button type="button" className="link" onClick={() => { setStep('credentials'); setShowVerify(false); }}>
           Back
         </button>
-        <button type="button" className="link" onClick={resendCode} disabled={busy}>
-          Resend code
+        <button type="button" className="link" onClick={resendCode} disabled={busy || cooldown > 0}>
+          {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
         </button>
       </div>
     </form>
@@ -455,7 +489,7 @@ export default function AuthPage() {
           Enter the code sent to <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
         </p>
       </div>
-      {otpInfo?.dev_code && (
+      {DEMO_MODE && otpInfo?.dev_code && (
         <Alert type="warning">
           <div className="flex flex-wrap items-center gap-2">
             <DemoBadge label="Demo OTP" />
@@ -505,8 +539,8 @@ export default function AuthPage() {
         <button type="button" className="link" onClick={() => resetState('signin')}>
           Back to sign in
         </button>
-        <button type="button" className="link" onClick={resendCode} disabled={busy}>
-          Resend code
+        <button type="button" className="link" onClick={resendCode} disabled={busy || cooldown > 0}>
+          {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
         </button>
       </div>
     </form>
@@ -565,8 +599,9 @@ export default function AuthPage() {
 
         <div className="relative z-10 rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
           <p className="text-[11px] leading-relaxed text-slate-500">
-            Prototype build. Career content is curated demo data; AI and internship results are clearly marked until
-            live providers are configured. Your saved data is isolated to your account.
+            {DEMO_MODE
+              ? 'Demo mode is enabled. Career content is curated and AI/internship results stay clearly marked until live providers are configured. Your saved data is isolated to your account.'
+              : 'Real mode is enabled. Verification emails, AI features, and live integrations use your configured production providers. Your saved data is isolated to your account.'}
           </p>
         </div>
       </section>
@@ -592,8 +627,7 @@ export default function AuthPage() {
           {step === 'reset' && resetStep}
 
           <p className="mt-6 text-center text-[10px] leading-relaxed text-slate-600">
-            By continuing you agree that this is a local prototype and that career, AI, and internship outputs are
-            estimates, not guarantees.
+            By continuing you agree that career, AI, and internship outputs are estimates, not guarantees.
           </p>
         </div>
       </section>

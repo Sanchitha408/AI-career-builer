@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from .. import catalog
+from .. import catalog, config
 from ..auth import get_current_user
 from ..database import get_db
 from ..models import LearningResource, SavedResource, User
@@ -56,8 +56,8 @@ def list_resources(
         "items": _serialize_many(resources, saved_map),
         "total": len(resources),
         "saved_count": len(saved_rows),
-        "demo": True,
-        "note": "Curated prototype resources. Check the provider page for current content and pricing.",
+        "demo": config.DEMO_MODE,
+        "note": "Curated resources. Check the provider page for current content and pricing.",
     }
 
 
@@ -96,7 +96,7 @@ def saved_resources(
         resource = resources.get(row.resource_id)
         if resource:
             items.append(serialize_resource(resource, row))
-    return {"items": items, "total": len(items), "demo": True}
+    return {"items": items, "total": len(items), "demo": config.DEMO_MODE}
 
 
 @router.post("/{resource_id}/save")

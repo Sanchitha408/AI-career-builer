@@ -12,6 +12,7 @@ import {
   PageHeader,
 } from '../components/ui.jsx';
 import { titleCase } from '../lib/format.js';
+import { DEMO_MODE } from '../lib/mode.js';
 
 const SUGGESTIONS = [
   'What should I focus on first?',
@@ -26,7 +27,7 @@ export default function CopilotPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [aiMode, setAiMode] = useState('demo');
+  const [aiMode, setAiMode] = useState(DEMO_MODE ? 'demo' : 'live');
 
   useEffect(() => {
     let active = true;
@@ -37,7 +38,10 @@ export default function CopilotPage() {
       .then(([history, health]) => {
         if (!active) return;
         setMessages(history.items || []);
-        if (health?.integrations?.ai) setAiMode(health.integrations.ai.includes('configured') ? 'live' : 'demo');
+        if (health?.integrations?.ai) {
+          const status = health.integrations.ai;
+          setAiMode(status === 'configured' || status === 'live' ? 'live' : status === 'demo' ? 'demo' : 'unavailable');
+        }
       })
       .finally(() => active && setLoading(false));
     return () => {
@@ -96,8 +100,12 @@ export default function CopilotPage() {
         title="Talk through your next move"
         subtitle="A context-aware assistant for career questions, learning choices, skill explanations, roadmap advice, and internship preparation."
         badge={
-          <span className={`badge ${aiMode === 'live' ? 'badge-emerald' : 'badge-amber'}`}>
-            {aiMode === 'live' ? 'Live AI' : 'Demo mode'}
+          <span
+            className={`badge ${
+              aiMode === 'live' ? 'badge-emerald' : aiMode === 'demo' ? 'badge-amber' : 'badge-rose'
+            }`}
+          >
+            {aiMode === 'live' ? 'Live AI' : aiMode === 'demo' ? 'Demo mode' : 'AI not configured'}
           </span>
         }
       />
@@ -120,7 +128,9 @@ export default function CopilotPage() {
               note={
                 aiMode === 'live'
                   ? 'Live AI is configured. Responses can still be wrong — verify important facts.'
-                  : 'Demo mode: structured guidance is generated locally. Add AI_API_KEY in backend/.env for a live model.'
+                  : aiMode === 'demo'
+                    ? 'Demo mode: structured guidance is generated locally. Add AI_API_KEY in backend/.env for a live model.'
+                    : 'AI is not configured on the server. Copilot requests will return a configuration error.'
               }
             />
           </div>

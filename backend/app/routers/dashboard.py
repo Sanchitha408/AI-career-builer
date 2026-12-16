@@ -164,10 +164,23 @@ def dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_
             .count(),
         },
         "integrations": {
-            "ai_mode": "live" if config.AI_CONFIGURED else "demo",
-            "email_mode": "smtp" if config.SMTP_CONFIGURED else "demo",
-            "internship_mode": "live" if config.INTERNSHIP_API_CONFIGURED else "demo",
+            "ai_mode": (
+                "live" if config.AI_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
+            ),
+            "email_mode": (
+                "smtp" if config.SMTP_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
+            ),
+            "internship_mode": (
+                "live"
+                if config.INTERNSHIP_API_CONFIGURED
+                else ("demo" if config.DEMO_MODE else "not_configured")
+            ),
         },
-        "demo": True,
-        "demo_reason": "Dashboard metrics are computed from seeded/curated prototype data.",
+        "mode": "demo" if config.DEMO_MODE else "production",
+        "demo": config.DEMO_MODE,
+        "demo_reason": (
+            "Dashboard metrics are computed from seeded/curated prototype data."
+            if config.DEMO_MODE
+            else "Dashboard metrics are computed from your saved activity."
+        ),
     }

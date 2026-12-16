@@ -313,7 +313,7 @@ export default function ResourcesPage() {
             </button>
           )}
           <InfoNote className="ml-auto">
-            Curated demo links. Verify availability and pricing with the provider.
+            Curated links. Verify availability and pricing with the provider.
           </InfoNote>
         </div>
       </section>

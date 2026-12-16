@@ -1,6 +1,9 @@
-"""AI Copilot / Mentor. Uses any OpenAI-compatible endpoint when configured;
-otherwise returns transparent, structured demo guidance so the feature works."""
+"""AI Copilot / Mentor. Uses any OpenAI-compatible endpoint when configured.
+Demo guidance is only used when DEMO_MODE is enabled; real mode surfaces a
+clear configuration/provider error instead of faking a reply."""
+import json
 import logging
+import re
 
 import httpx
 
@@ -8,6 +11,36 @@ from . import catalog, config
 from .utils import skill_map
 
 logger = logging.getLogger("skillbridge.ai")
+
+
+class AIServiceError(RuntimeError):
+    """Raised when a live AI provider is required but unavailable."""
+
+    def __init__(self, message: str, status_code: int = 502):
+        super().__init__(message)
+        self.message = message
+        self.status_code = status_code
+
+
+def parse_json_response(text: str):
+    """Extract a JSON object/array from a model reply, tolerating code fences."""
+    cleaned = (text or "").strip()
+    fence = re.match(r"^```(?:json)?\s*(.*?)\s*```$", cleaned, re.S)
+    if fence:
+        cleaned = fence.group(1).strip()
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        pass
+    decoder = json.JSONDecoder()
+    for index, char in enumerate(cleaned):
+        if char in "{[":
+            try:
+                value, _ = decoder.raw_decode(cleaned[index:])
+                return value
+            except json.JSONDecodeError:
+                continue
+    raise ValueError("Model did not return valid JSON.")
 
 SYSTEM_PROMPT = (
     "You are SkillBridge AI, a career copilot for students and early-career learners. "
@@ -31,24 +64,47 @@ def _context_summary(user, profile, role: dict | None) -> str:
     )
 
 
+def call_live_ai(system: str, messages: list[dict], max_tokens: int = 700) -> str:
+    """Call the configured OpenAI-compatible chat completions endpoint."""
+    if not config.AI_CONFIGURED:
+        raise AIServiceError(
+            "AI provider is not configured. Set AI_API_KEY (and optionally AI_BASE_URL/AI_MODEL).",
+            503,
+        )
+    try:
+        response = httpx.post(
+            f"{config.AI_BASE_URL}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {config.AI_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": config.AI_MODEL,
+                "temperature": 0.4,
+                "max_tokens": max_tokens,
+                "messages": [{"role": "system", "content": system}, *messages],
+            },
+            timeout=30,
+        )
+        response.raise_for_status()
+        data = response.json()
+        content = data["choices"][0]["message"]["content"]
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("AI provider returned an empty response.")
+        return content.strip()
+    except AIServiceError:
+        raise
+    except Exception as exc:  # pragma: no cover - external provider
+        logger.warning("Live AI request failed: %s", exc)
+        if not config.DEMO_MODE:
+            raise AIServiceError(
+                "AI provider request failed. Check AI_API_KEY, AI_BASE_URL and AI_MODEL.", 502
+            ) from exc
+        raise
+
+
 def _call_live_ai(system: str, messages: list[dict]) -> str:
-    response = httpx.post(
-        f"{config.AI_BASE_URL}/chat/completions",
-        headers={
-            "Authorization": f"Bearer {config.AI_API_KEY}",
-            "Content-Type": "application/json",
-        },
-        json={
-            "model": config.AI_MODEL,
-            "temperature": 0.4,
-            "max_tokens": 700,
-            "messages": [{"role": "system", "content": system}, *messages],
-        },
-        timeout=30,
-    )
-    response.raise_for_status()
-    data = response.json()
-    return data["choices"][0]["message"]["content"].strip()
+    return call_live_ai(system, messages)
 
 
 def _demo_copilot(message: str, user, profile, role: dict | None) -> str:
@@ -175,6 +231,10 @@ def generate_copilot_reply(message: str, user, profile, role: dict | None) -> di
             )
             return {"reply": reply, "demo": False, "provider": "live", "model": config.AI_MODEL}
         except Exception as exc:  # pragma: no cover - external provider
+            if not config.DEMO_MODE:
+                if isinstance(exc, AIServiceError):
+                    raise
+                raise AIServiceError("AI provider request failed.", 502) from exc
             logger.warning("Live AI failed, using demo reply: %s", exc)
             return {
                 "reply": _demo_copilot(message, user, profile, role),
@@ -182,6 +242,11 @@ def generate_copilot_reply(message: str, user, profile, role: dict | None) -> di
                 "provider": "demo",
                 "note": "Live AI was unavailable, so this is a structured demo response.",
             }
+    if not config.DEMO_MODE:
+        raise AIServiceError(
+            "AI provider is not configured. Set AI_API_KEY on the server to use the copilot.",
+            503,
+        )
     return {
         "reply": _demo_copilot(message, user, profile, role),
         "demo": True,
@@ -204,6 +269,10 @@ def generate_mentor_reply(message: str, career: str, level: str, project: str, u
             )
             return {"reply": reply, "demo": False, "provider": "live", "model": config.AI_MODEL}
         except Exception as exc:  # pragma: no cover
+            if not config.DEMO_MODE:
+                if isinstance(exc, AIServiceError):
+                    raise
+                raise AIServiceError("AI provider request failed.", 502) from exc
             logger.warning("Live mentor AI failed: %s", exc)
             return {
                 "reply": _demo_mentor(message, career, level, project),
@@ -211,6 +280,14 @@ def generate_mentor_reply(message: str, career: str, level: str, project: str, u
                 "provider": "demo",
                 "note": "Live AI was unavailable, so this is a structured demo response.",
             }
+    if message and not config.AI_CONFIGURED and not config.DEMO_MODE:
+        raise AIServiceError(
+            "AI provider is not configured. Set AI_API_KEY on the server to use the project mentor.",
+            503,
+        )
+    if not config.DEMO_MODE and not message:
+        # Project suggestions themselves are curated; no AI reply was requested.
+        return {"reply": "", "demo": False, "provider": "none"}
     return {
         "reply": _demo_mentor(message, career, level, project),
         "demo": True,

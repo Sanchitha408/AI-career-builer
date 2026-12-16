@@ -78,7 +78,7 @@ def _seed_catalog(db: Session) -> None:
         for resource in catalog.RESOURCES:
             db.add(LearningResource(**resource))
         db.commit()
-    if db.query(Internship).count() == 0:
+    if config.DEMO_MODE and db.query(Internship).count() == 0:
         for item in catalog.internship_seed():
             db.add(Internship(**item))
         db.commit()
@@ -307,5 +307,8 @@ def _seed_student(db: Session) -> None:
 
 def seed_database(db: Session) -> None:
     _seed_catalog(db)
-    _seed_admin(db)
-    _seed_student(db)
+    # Demo accounts and demo activity are only seeded in explicit demo mode.
+    # In production, admins are granted via ADMIN_EMAILS on registration/verify.
+    if config.DEMO_MODE:
+        _seed_admin(db)
+        _seed_student(db)

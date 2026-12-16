@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from .. import catalog
+from .. import catalog, config
 from ..auth import get_current_user
 from ..database import get_db
 from ..models import AssessmentResult, User
@@ -27,7 +27,7 @@ def list_domains():
                 ],
             }
         )
-    return {"domains": domains, "total_roles": len(catalog.ROLES), "demo": True}
+    return {"domains": domains, "total_roles": len(catalog.ROLES), "demo": config.DEMO_MODE}
 
 
 @router.get("/roles")
@@ -51,8 +51,8 @@ def list_roles(
     return {
         "roles": [catalog.role_card(r) for r in roles],
         "total": len(roles),
-        "demo": True,
-        "note": "Curated prototype career data; validate specifics with real job postings.",
+        "demo": config.DEMO_MODE,
+        "note": "Curated career data; validate specifics with real job postings.",
     }
 
 
@@ -67,7 +67,7 @@ def get_role(slug: str):
         for r in role["related"]
         if r in catalog.ROLE_BY_SLUG
     ]
-    detail["demo"] = True
+    detail["demo"] = config.DEMO_MODE
     return detail
 
 
@@ -79,7 +79,7 @@ def assessment_questions():
             "There are no right answers. The result is a starting point for exploration, "
             "not a fixed prescription of what you should do."
         ),
-        "demo": True,
+        "demo": config.DEMO_MODE,
     }
 
 

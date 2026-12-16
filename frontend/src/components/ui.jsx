@@ -1,6 +1,8 @@
 import { AlertCircle, CheckCircle2, Info, Loader2, TriangleAlert, X } from 'lucide-react';
+import { DEMO_MODE } from '../lib/mode.js';
 
 export function DemoBadge({ label = 'Demo Data', variant = 'amber', className = '' }) {
+  if (!DEMO_MODE && /demo/i.test(String(label || ''))) return null;
   const styles = {
     amber: 'bg-amber-500/15 text-amber-300 ring-amber-500/30',
     indigo: 'bg-indigo-500/15 text-indigo-300 ring-indigo-500/30',
@@ -10,7 +12,7 @@ export function DemoBadge({ label = 'Demo Data', variant = 'amber', className = 
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ring-1 ring-inset ${styles} ${className}`}
-      title="Placeholder or curated data used until a live source is configured."
+      title={DEMO_MODE ? 'Placeholder or curated data used until a live source is configured.' : undefined}
     >
       {label}
     </span>

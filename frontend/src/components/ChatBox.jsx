@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Loader2, Send, Sparkles, Trash2, User } from 'lucide-react';
+import { DEMO_MODE } from '../lib/mode.js';
 import { DemoBadge } from './ui.jsx';
 
 function RichText({ text }) {
@@ -65,11 +66,14 @@ export default function ChatBox({
           </span>
           <div>
             <p className="text-xs font-semibold text-white">{assistantLabel}</p>
-            <p className="text-[10px] text-slate-500">Context-aware · demo fallback available</p>
+            <p className="text-[10px] text-slate-500">
+              {DEMO_MODE ? 'Context-aware · demo fallback available' : 'Context-aware · live provider'
+              }
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {messages.some((message) => message.demo) && <DemoBadge />}
+          {DEMO_MODE && messages.some((message) => message.demo) && <DemoBadge />}
           {onClear && messages.length > 0 && (
             <button
               type="button"
@@ -112,7 +116,7 @@ export default function ChatBox({
                 }`}
               >
                 {isUser ? <p className="whitespace-pre-wrap">{message.content}</p> : <RichText text={message.content} />}
-                {!isUser && message.demo && (
+                {!isUser && DEMO_MODE && message.demo && (
                   <span className="mt-2 inline-block rounded bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-300/80">
                     Demo response
                   </span>

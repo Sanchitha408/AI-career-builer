@@ -63,6 +63,10 @@ export function AuthProvider({ children }) {
     return api.post('/auth/request-otp', payload);
   }, []);
 
+  const resendOtp = useCallback(async (payload) => {
+    return api.post('/auth/resend-otp', payload);
+  }, []);
+
   const verifyOtp = useCallback(
     async (payload) => {
       const data = await api.post('/auth/verify-otp', payload);
@@ -117,6 +121,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       requestOtp,
+      resendOtp,
       verifyOtp,
       resetPassword,
       completeOnboarding,
@@ -131,6 +136,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       requestOtp,
+      resendOtp,
       verifyOtp,
       resetPassword,
       completeOnboarding,

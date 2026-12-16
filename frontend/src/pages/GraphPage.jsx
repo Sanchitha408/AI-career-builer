@@ -499,7 +499,7 @@ function GraphCanvas({ graph }) {
           </button>
         )}
         <InfoNote className="mt-4">
-          Career graph content is curated prototype data. Skill gap uses the levels saved in your profile.
+          Career graph content is curated career data. Skill gap uses the levels saved in your profile.
         </InfoNote>
       </>
     );

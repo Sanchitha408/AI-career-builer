@@ -41,7 +41,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="SkillBridge AI API",
-    description="Discover your career. Build your future. — prototype career platform.",
+    description="Discover your career. Build your future. — career platform.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -83,16 +83,23 @@ def root():
     }
 
 
+def _integration_status(configured: bool) -> str:
+    if configured:
+        return "configured"
+    return "demo" if config.DEMO_MODE else "not_configured"
+
+
 @app.get("/api/health")
 def health():
-    return {
+    payload = {
         "status": "ok",
+        "mode": "demo" if config.DEMO_MODE else "production",
+        "app_env": config.APP_ENV,
+        "demo_mode": config.DEMO_MODE,
         "integrations": {
-            "smtp": "configured" if config.SMTP_CONFIGURED else "demo (codes returned locally)",
-            "ai": "configured" if config.AI_CONFIGURED else "demo replies",
-            "internship_feed": "configured"
-            if config.INTERNSHIP_API_CONFIGURED
-            else "demo listings",
+            "smtp": _integration_status(config.SMTP_CONFIGURED),
+            "ai": _integration_status(config.AI_CONFIGURED),
+            "internship_feed": _integration_status(config.INTERNSHIP_API_CONFIGURED),
         },
         "catalog": {
             "domains": len(catalog.DOMAINS),
@@ -100,8 +107,10 @@ def health():
             "resources": len(catalog.RESOURCES),
             "projects": len(catalog.PROJECTS),
         },
-        "demo_accounts": {
+    }
+    if config.DEMO_MODE:
+        payload["demo_accounts"] = {
             "student": config.DEMO_STUDENT_EMAIL,
             "admin": config.DEMO_ADMIN_EMAIL,
-        },
-    }
+        }
+    return payload

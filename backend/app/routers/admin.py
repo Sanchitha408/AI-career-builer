@@ -69,11 +69,20 @@ def summary(_admin: User = Depends(require_admin), db: Session = Depends(get_db)
             db.query(SyncLog).order_by(SyncLog.id.desc()).first()
         ),
         "integrations": {
-            "internship_feed": "live" if config.INTERNSHIP_API_CONFIGURED else "demo",
-            "email": "smtp" if config.SMTP_CONFIGURED else "demo",
-            "ai": "live" if config.AI_CONFIGURED else "demo",
+            "internship_feed": (
+                "live"
+                if config.INTERNSHIP_API_CONFIGURED
+                else ("demo" if config.DEMO_MODE else "not_configured")
+            ),
+            "email": (
+                "smtp" if config.SMTP_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
+            ),
+            "ai": (
+                "live" if config.AI_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
+            ),
         },
-        "demo": not config.INTERNSHIP_API_CONFIGURED,
+        "mode": "demo" if config.DEMO_MODE else "production",
+        "demo": config.DEMO_MODE and not config.INTERNSHIP_API_CONFIGURED,
     }
 
 
@@ -114,7 +123,7 @@ def admin_internships(
     return {
         "items": [serialize_internship(item) for item in items],
         "total": len(items),
-        "demo": True,
+        "demo": config.DEMO_MODE,
     }
 
 
@@ -171,6 +180,14 @@ def verify_internship(
 
 @router.post("/sync")
 def sync(payload: SyncIn, admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    if not config.INTERNSHIP_API_CONFIGURED and not config.DEMO_MODE:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Live internship feed is not configured. Set INTERNSHIP_API_URL "
+                "(and INTERNSHIP_API_KEY if required) before syncing."
+            ),
+        )
     if config.INTERNSHIP_API_CONFIGURED:
         try:
             headers = {}
@@ -348,7 +365,7 @@ def sources(_admin: User = Depends(require_admin), db: Session = Depends(get_db)
     return {
         "items": sorted(grouped.values(), key=lambda g: g["total"], reverse=True),
         "feed_configured": config.INTERNSHIP_API_CONFIGURED,
-        "demo": not config.INTERNSHIP_API_CONFIGURED,
+        "demo": config.DEMO_MODE and not config.INTERNSHIP_API_CONFIGURED,
     }
 
 

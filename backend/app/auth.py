@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from . import config
 from .database import get_db
-from .emailer import send_otp_email
+from .emailer import EmailDeliveryError, send_otp_email
 from .models import OTPCode, User, utcnow
 
 ALGORITHM = "HS256"
@@ -110,30 +110,66 @@ def _recent_otp_count(db: Session, email: str, purpose: str) -> int:
     )
 
 
+def _cooldown_check(db: Session, email: str, purpose: str) -> None:
+    cooldown = max(0, int(config.OTP_RESEND_COOLDOWN_SECONDS))
+    if cooldown <= 0:
+        return
+    latest = (
+        db.query(OTPCode)
+        .filter(OTPCode.email == email, OTPCode.purpose == purpose)
+        .order_by(OTPCode.created_at.desc(), OTPCode.id.desc())
+        .first()
+    )
+    if latest is None:
+        return
+    elapsed = (utcnow() - latest.created_at).total_seconds()
+    if elapsed < cooldown:
+        retry_after = max(1, int(cooldown - elapsed) + 1)
+        raise HTTPException(
+            status_code=429,
+            detail=f"Please wait {retry_after} seconds before requesting another verification code.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
 def create_otp(db: Session, email: str, purpose: str) -> dict:
     email = email.strip().lower()
-    if _recent_otp_count(db, email, purpose) >= 5:
+    _cooldown_check(db, email, purpose)
+    if _recent_otp_count(db, email, purpose) >= config.OTP_MAX_PER_10_MINUTES:
         raise HTTPException(
             status_code=429,
             detail="Too many verification codes requested. Please wait a few minutes.",
         )
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    otp = OTPCode(
+        email=email,
+        code=code,
+        purpose=purpose,
+        expires_at=utcnow() + timedelta(minutes=config.OTP_EXPIRE_MINUTES),
+    )
+    db.add(otp)
+    db.commit()
+    db.refresh(otp)
+    try:
+        delivery = send_otp_email(email, code, purpose)
+    except EmailDeliveryError as exc:
+        # Do not leave a usable code behind if the email was not delivered.
+        otp.consumed = True
+        db.commit()
+        raise HTTPException(status_code=503, detail=str(exc))
+    # Invalidate older unused codes only after the new email has been sent.
     db.query(OTPCode).filter(
         OTPCode.email == email,
         OTPCode.purpose == purpose,
         OTPCode.consumed.is_(False),
+        OTPCode.id != otp.id,
     ).update({"consumed": True})
-    code = f"{secrets.randbelow(1_000_000):06d}"
-    db.add(
-        OTPCode(
-            email=email,
-            code=code,
-            purpose=purpose,
-            expires_at=utcnow() + timedelta(minutes=config.OTP_EXPIRE_MINUTES),
-        )
-    )
     db.commit()
-    delivery = send_otp_email(email, code, purpose)
-    return {"email": email, **delivery}
+    return {
+        "email": email,
+        **delivery,
+        "resend_after_seconds": max(0, int(config.OTP_RESEND_COOLDOWN_SECONDS)),
+    }
 
 
 def verify_otp(db: Session, email: str, code: str, purpose: str) -> None:
@@ -154,7 +190,7 @@ def verify_otp(db: Session, email: str, code: str, purpose: str) -> None:
         otp.consumed = True
         db.commit()
         raise HTTPException(status_code=400, detail="This code has expired. Request a new one.")
-    if otp.attempts >= 5:
+    if otp.attempts >= config.OTP_MAX_ATTEMPTS:
         otp.consumed = True
         db.commit()
         raise HTTPException(status_code=429, detail="Too many failed attempts. Request a new code.")

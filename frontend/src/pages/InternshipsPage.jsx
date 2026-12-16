@@ -452,8 +452,7 @@ export default function InternshipsPage() {
 
           <InfoNote>
             Expired and closed roles are hidden from active results but preserved in history. Listings without a
-            published deadline stay visible with a warning — confirm with the employer before relying on them. Demo
-            listings remain clearly labelled until a permitted live feed is configured.
+            published deadline stay visible with a warning — confirm with the employer before relying on them.
           </InfoNote>
         </>
       ) : (

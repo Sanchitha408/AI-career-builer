@@ -1,8 +1,13 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from .. import catalog
-from ..ai_service import generate_copilot_reply, generate_mentor_reply, mentor_projects
+from .. import catalog, config
+from ..ai_service import (
+    AIServiceError,
+    generate_copilot_reply,
+    generate_mentor_reply,
+    mentor_projects,
+)
 from ..auth import get_current_user
 from ..database import get_db
 from ..models import ChatMessage, User
@@ -40,7 +45,10 @@ def copilot(
 ):
     profile = ensure_profile(user, db)
     role = catalog.resolve_role(user.target_role) or catalog.resolve_role(user.starting_role)
-    result = generate_copilot_reply(payload.message, user, profile, role)
+    try:
+        result = generate_copilot_reply(payload.message, user, profile, role)
+    except AIServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
     db.add(ChatMessage(user_id=user.id, mode="copilot", role="user", content=payload.message))
     db.add(
         ChatMessage(
@@ -76,10 +84,13 @@ def mentor(
     db: Session = Depends(get_db),
 ):
     profile = ensure_profile(user, db)
-    result = generate_mentor_reply(
-        payload.message, payload.career, payload.level, payload.project, user, profile
-    )
-    if payload.message:
+    try:
+        result = generate_mentor_reply(
+            payload.message, payload.career, payload.level, payload.project, user, profile
+        )
+    except AIServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
+    if payload.message and result.get("reply"):
         db.add(ChatMessage(user_id=user.id, mode="mentor", role="user", content=payload.message))
         db.add(
             ChatMessage(
@@ -116,6 +127,6 @@ def get_mentor_projects(
 ):
     return {
         "projects": mentor_projects(career, level),
-        "demo": True,
+        "demo": config.DEMO_MODE,
         "note": "Curated project ideas. Adapt scope and stack to what you can genuinely build.",
     }
