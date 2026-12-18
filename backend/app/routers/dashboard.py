@@ -168,7 +168,9 @@ def dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_
                 "live" if config.AI_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
             ),
             "email_mode": (
-                "smtp" if config.SMTP_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
+                ("brevo" if config.BREVO_CONFIGURED else "smtp")
+                if config.EMAIL_CONFIGURED
+                else ("demo" if config.DEMO_MODE else "not_configured")
             ),
             "internship_mode": (
                 "live"

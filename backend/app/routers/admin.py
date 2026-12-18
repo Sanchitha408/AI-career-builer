@@ -75,7 +75,9 @@ def summary(_admin: User = Depends(require_admin), db: Session = Depends(get_db)
                 else ("demo" if config.DEMO_MODE else "not_configured")
             ),
             "email": (
-                "smtp" if config.SMTP_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")
+                ("brevo" if config.BREVO_CONFIGURED else "smtp")
+                if config.EMAIL_CONFIGURED
+                else ("demo" if config.DEMO_MODE else "not_configured")
             ),
             "ai": (
                 "live" if config.AI_CONFIGURED else ("demo" if config.DEMO_MODE else "not_configured")

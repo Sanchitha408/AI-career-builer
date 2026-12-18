@@ -36,6 +36,10 @@ CORS_ORIGINS = [
 ]
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "SkillBridge AI").strip() or "SkillBridge AI"
+BREVO_CONFIGURED = bool(BREVO_API_KEY)
+
 SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER", "").strip()
@@ -47,6 +51,8 @@ SMTP_FROM = SMTP_FROM_EMAIL  # backward-compatible alias
 SMTP_TLS = _bool("SMTP_TLS", True)
 SMTP_SSL = _bool("SMTP_SSL", False)
 SMTP_CONFIGURED = bool(SMTP_HOST and SMTP_FROM_EMAIL)
+# Email delivery is configured when Brevo (preferred) or SMTP is available.
+EMAIL_CONFIGURED = BREVO_CONFIGURED or SMTP_CONFIGURED
 
 AI_API_KEY = os.getenv("AI_API_KEY", "").strip()
 AI_BASE_URL = os.getenv("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/")

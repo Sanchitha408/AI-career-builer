@@ -97,7 +97,8 @@ def health():
         "app_env": config.APP_ENV,
         "demo_mode": config.DEMO_MODE,
         "integrations": {
-            "smtp": _integration_status(config.SMTP_CONFIGURED),
+            "smtp": _integration_status(config.EMAIL_CONFIGURED),
+            "brevo": "configured" if config.BREVO_CONFIGURED else "not_configured",
             "ai": _integration_status(config.AI_CONFIGURED),
             "internship_feed": _integration_status(config.INTERNSHIP_API_CONFIGURED),
         },

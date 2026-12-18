@@ -16,8 +16,20 @@ import {
   User,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { Alert, DemoBadge, FullScreenLoader } from '../components/ui.jsx';
-import { DEMO_MODE } from '../lib/mode.js';
+import { Alert, FullScreenLoader } from '../components/ui.jsx';
+import { api } from '../lib/api.js';
+
+function DemoBadge({ label = 'Demo Data' }) {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-inset ring-amber-500/30">
+      {label}
+    </span>
+  );
+}
+
+// Demo UI on this page is shown only when the backend reports demo_mode: true
+// or when VITE_DEMO_MODE is explicitly set to "true".
+const ENV_DEMO = String(import.meta.env.VITE_DEMO_MODE || '').trim().toLowerCase() === 'true';
 
 const FEATURES = [
   { icon: Compass, title: 'Explore careers', text: 'Interactive graph from interests to skills, roles, projects, and internships.' },
@@ -45,6 +57,23 @@ export default function AuthPage() {
   const [notice, setNotice] = useState('');
   const [resendUntil, setResendUntil] = useState(0);
   const [cooldown, setCooldown] = useState(0);
+  const [backendDemo, setBackendDemo] = useState(false);
+  const demoVisible = ENV_DEMO || backendDemo;
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get('/health')
+      .then((data) => {
+        if (active) setBackendDemo(data?.demo_mode === true);
+      })
+      .catch(() => {
+        if (active) setBackendDemo(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!resendUntil) return undefined;
@@ -72,7 +101,7 @@ export default function AuthPage() {
 
   const applyOtpResponse = (data, purpose, message) => {
     setOtpInfo({ ...data, purpose });
-    if (DEMO_MODE && data.dev_code) setOtp(data.dev_code);
+    if (demoVisible && data.dev_code) setOtp(data.dev_code);
     else setOtp('');
     if (data.delivery !== 'none') startCooldown(data.resend_after_seconds ?? 60);
     if (message) setNotice(message);
@@ -355,7 +384,7 @@ export default function AuthPage() {
         </button>
       </form>
 
-      {DEMO_MODE && (
+      {demoVisible && (
         <div className="mt-5 border-t border-slate-800 pt-4">
           <div className="mb-2 flex items-center gap-2">
             <DemoBadge />
@@ -396,7 +425,7 @@ export default function AuthPage() {
           <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
         </p>
       </div>
-      {DEMO_MODE && otpInfo?.dev_code && (
+      {demoVisible && otpInfo?.dev_code && (
         <Alert type="warning">
           <div className="flex flex-wrap items-center gap-2">
             <DemoBadge label="Demo OTP" />
@@ -489,7 +518,7 @@ export default function AuthPage() {
           Enter the code sent to <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
         </p>
       </div>
-      {DEMO_MODE && otpInfo?.dev_code && (
+      {demoVisible && otpInfo?.dev_code && (
         <Alert type="warning">
           <div className="flex flex-wrap items-center gap-2">
             <DemoBadge label="Demo OTP" />
@@ -599,7 +628,7 @@ export default function AuthPage() {
 
         <div className="relative z-10 rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
           <p className="text-[11px] leading-relaxed text-slate-500">
-            {DEMO_MODE
+            {demoVisible
               ? 'Demo mode is enabled. Career content is curated and AI/internship results stay clearly marked until live providers are configured. Your saved data is isolated to your account.'
               : 'Real mode is enabled. Verification emails, AI features, and live integrations use your configured production providers. Your saved data is isolated to your account.'}
           </p>
