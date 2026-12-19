@@ -1,10 +1,10 @@
 import { AlertCircle, CheckCircle2, Info, Loader2, TriangleAlert, X } from 'lucide-react';
 import { DEMO_MODE } from '../lib/mode.js';
 
-const BRAND_BADGE_SIZES = {
-  sm: 'h-7 w-7 rounded-lg text-[11px]',
-  md: 'h-9 w-9 text-xs',
-  lg: 'h-10 w-10 text-sm',
+const BRAND_LOGO_SIZES = {
+  sm: 'h-7 w-auto',
+  md: 'h-9 w-auto',
+  lg: 'h-12 w-auto',
 };
 
 const BRAND_TITLE_SIZES = {
@@ -16,9 +16,11 @@ const BRAND_TITLE_SIZES = {
 export function BrandMark({ size = 'sm', subtitle, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className={`brand-badge ${BRAND_BADGE_SIZES[size] || BRAND_BADGE_SIZES.sm}`} aria-hidden="true">
-        SB
-      </span>
+      <img
+        src="/logo.png"
+        alt="SkillBridge AI"
+        className={`shrink-0 rounded-lg object-contain ${BRAND_LOGO_SIZES[size] || BRAND_LOGO_SIZES.sm}`}
+      />
       <span className="leading-tight">
         <span className={`block font-bold tracking-tight text-ink ${BRAND_TITLE_SIZES[size] || BRAND_TITLE_SIZES.sm}`}>
           SkillBridge AI
