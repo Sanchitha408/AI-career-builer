@@ -580,7 +580,7 @@ export default function AuthPage() {
         <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-accent-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
         <div className="relative z-10">
-          <BrandMark size="lg" subtitle="Discover your career. Build your future." />
+          <BrandMark size="lg" logoClassName="h-16 w-auto sm:h-20" subtitle="Discover your career. Build your future." />
         </div>
 
         <div className="relative z-10 my-auto max-w-xl py-12">
@@ -629,11 +629,14 @@ export default function AuthPage() {
       </section>
 
       <section className="flex min-h-screen flex-col items-center justify-center px-5 py-10 sm:px-8">
-        <div className="mb-6 lg:hidden">
-          <BrandMark size="md" subtitle="Discover your career. Build your future." />
-        </div>
-
         <div className="card card-pad w-full max-w-md animate-fade-in sm:p-7">
+          <BrandMark
+            stacked
+            size="xl"
+            logoClassName="h-20 w-auto sm:h-24"
+            subtitle="Discover your career. Build your future."
+            className="mb-7"
+          />
           {step === 'credentials' && (
             <>
               {mode === 'reset' ? resetRequest : credentials}

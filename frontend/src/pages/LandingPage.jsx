@@ -457,9 +457,9 @@ export default function LandingPage() {
           scrolled ? 'border-b border-line bg-canvas/80 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
-        <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link to="/" aria-label="SkillBridge AI home">
-            <BrandMark size="md" />
+        <nav className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+          <Link to="/" aria-label="SkillBridge AI home" className="shrink-0">
+            <BrandMark size="md" logoClassName="h-12 w-auto md:h-14" />
           </Link>
 
           <div className="hidden items-center gap-8 lg:flex">
@@ -546,8 +546,9 @@ export default function LandingPage() {
 
       <main className="relative z-10">
         {/* Hero */}
-        <section className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-between px-5 pb-10 pt-28 sm:px-8 sm:pt-32">
-          <div className="max-w-5xl">
+        <section className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-between px-5 pb-10 pt-32 sm:px-8 sm:pt-36">
+          <div className="grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted backdrop-blur">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60" />
@@ -556,7 +557,7 @@ export default function LandingPage() {
               AI-Powered Career Engineering Platform
             </div>
 
-            <h1 className="mt-8 text-[clamp(3.1rem,11vw,8.75rem)] font-bold leading-[0.92] tracking-[-0.045em] text-ink">
+            <h1 className="mt-8 text-[clamp(3rem,8.5vw,7rem)] font-bold leading-[0.92] tracking-[-0.045em] text-ink">
               Discover.
               <br />
               Build.
@@ -592,6 +593,21 @@ export default function LandingPage() {
                   </Link>
                 </>
               )}
+            </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto flex w-full max-w-lg items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-72 w-72 rounded-full bg-accent-500/25 blur-3xl sm:h-96 sm:w-96"
+                />
+                <img
+                  src="/logo.png"
+                  alt="SkillBridge AI"
+                  className="relative mx-auto h-auto w-72 rounded-2xl object-contain drop-shadow-[0_0_60px_rgba(99,102,241,0.35)] sm:w-80 lg:w-[420px]"
+                />
+              </div>
             </div>
           </div>
 
@@ -787,7 +803,7 @@ export default function LandingPage() {
       <footer className="relative z-10 border-t border-line bg-sidebar/60">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-12">
           <div className="md:col-span-6">
-            <BrandMark size="md" />
+            <BrandMark size="md" logoClassName="h-12 w-auto" />
             <p className="mt-4 text-sm text-muted">SkillBridge AI — Discover. Build. Grow.</p>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-subtle">
               Live production mode. No demo accounts and no seeded data. Your workspace stays private to your account.

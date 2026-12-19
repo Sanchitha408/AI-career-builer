@@ -2,30 +2,44 @@ import { AlertCircle, CheckCircle2, Info, Loader2, TriangleAlert, X } from 'luci
 import { DEMO_MODE } from '../lib/mode.js';
 
 const BRAND_LOGO_SIZES = {
-  sm: 'h-7 w-auto',
-  md: 'h-9 w-auto',
-  lg: 'h-12 w-auto',
+  sm: 'h-9 w-auto',
+  md: 'h-11 w-auto',
+  lg: 'h-16 w-auto',
+  xl: 'h-20 w-auto sm:h-24',
 };
 
 const BRAND_TITLE_SIZES = {
   sm: 'text-sm',
-  md: 'text-sm',
-  lg: 'text-base',
+  md: 'text-base',
+  lg: 'text-lg',
+  xl: 'text-base',
 };
 
-export function BrandMark({ size = 'sm', subtitle, className = '' }) {
+export function BrandMark({ size = 'sm', subtitle, className = '', logoClassName = '', stacked = false }) {
+  const logoSrc = '/logo.png';
+  const logoSize = logoClassName || BRAND_LOGO_SIZES[size] || BRAND_LOGO_SIZES.sm;
+  const titleSize = BRAND_TITLE_SIZES[size] || BRAND_TITLE_SIZES.sm;
+
+  if (stacked) {
+    return (
+      <div className={`flex flex-col items-center text-center ${className}`}>
+        <img src={logoSrc} alt="SkillBridge AI" className={`mx-auto object-contain ${logoSize}`} />
+        <span className="mt-3 leading-tight">
+          <span className={`block font-bold tracking-tight text-ink ${titleSize}`}>SkillBridge AI</span>
+          {subtitle && <span className="mt-1 block text-xs font-medium text-muted">{subtitle}</span>}
+        </span>
+      </div>
+    );
+  }
+
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <img
-        src="/logo.png"
-        alt="SkillBridge AI"
-        className={`shrink-0 rounded-lg object-contain ${BRAND_LOGO_SIZES[size] || BRAND_LOGO_SIZES.sm}`}
-      />
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <img src={logoSrc} alt="SkillBridge AI" className={`shrink-0 object-contain ${logoSize}`} />
       <span className="leading-tight">
-        <span className={`block font-bold tracking-tight text-ink ${BRAND_TITLE_SIZES[size] || BRAND_TITLE_SIZES.sm}`}>
+        <span className={`block font-bold tracking-tight text-ink ${titleSize}`}>
           SkillBridge AI
         </span>
-        {subtitle && <span className="block text-[10px] font-medium text-muted">{subtitle}</span>}
+        {subtitle && <span className="block text-[11px] font-medium text-muted">{subtitle}</span>}
       </span>
     </span>
   );
