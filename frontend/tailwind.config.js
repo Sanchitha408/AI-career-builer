@@ -25,6 +25,20 @@ export default {
           'Arial',
           'sans-serif',
         ],
+        editorial: [
+          '"Inter Tight"',
+          'Inter',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'Roboto',
+          'Helvetica Neue',
+          'Arial',
+          'sans-serif',
+        ],
+        serif: ['"Instrument Serif"', 'Georgia', 'Cambria', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       keyframes: {
         'fade-in': {

@@ -3,6 +3,7 @@ import { useAuth } from './context/AuthContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AppLayout from './components/AppLayout.jsx';
 import { FullScreenLoader } from './components/ui.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import OnboardingPage from './pages/OnboardingPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
@@ -21,13 +22,6 @@ import InternshipsPage from './pages/InternshipsPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
-function RootRedirect() {
-  const { user, initializing } = useAuth();
-  if (initializing) return <FullScreenLoader />;
-  if (!user) return <Navigate to="/auth" replace />;
-  return <Navigate to={user.onboarding_complete ? '/app/dashboard' : '/onboarding'} replace />;
-}
-
 function OnboardingGate({ children }) {
   const { user, initializing } = useAuth();
   if (initializing) return <FullScreenLoader />;
@@ -39,7 +33,7 @@ function OnboardingGate({ children }) {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<RootRedirect />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/auth" element={<AuthPage />} />
       <Route
         path="/onboarding"

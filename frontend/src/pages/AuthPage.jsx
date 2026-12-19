@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Bot,
@@ -43,8 +43,9 @@ const INTEREST_HINTS = ['Data & AI', 'Software', 'Design', 'Product', 'Security'
 export default function AuthPage() {
   const { user, initializing, login, register, requestOtp, resendOtp, verifyOtp, resetPassword } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [mode, setMode] = useState('signin');
+  const [mode, setMode] = useState(() => (searchParams.get('mode') === 'register' ? 'register' : 'signin'));
   const [step, setStep] = useState('credentials');
   const [form, setForm] = useState({ full_name: '', email: '', password: '' });
   const [otp, setOtp] = useState('');
