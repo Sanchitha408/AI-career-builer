@@ -157,11 +157,11 @@ export default function AssessmentPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="mb-2 flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-indigo-300" />
-                  <h2 className="text-base font-semibold text-white">Recommended directions</h2>
+                  <Sparkles className="h-4 w-4 text-accent-300" />
+                  <h2 className="text-base font-semibold text-ink">Recommended directions</h2>
                   <DemoBadge variant="slate" label="Exploration" />
                 </div>
-                <p className="max-w-2xl text-sm leading-relaxed text-slate-400">{result.note}</p>
+                <p className="max-w-2xl text-sm leading-relaxed text-muted">{result.note}</p>
               </div>
               <span className="badge badge-indigo">{result.recommendations.length} matches</span>
             </div>
@@ -172,15 +172,15 @@ export default function AssessmentPage() {
               <section key={rec.slug} className="card card-pad">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-300/80">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-accent-300/80">
                       Match #{index + 1} · {rec.domain_name}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-white">{rec.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{rec.summary}</p>
+                    <h3 className="mt-1 text-lg font-bold text-ink">{rec.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{rec.summary}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-2xl font-bold text-indigo-300">{rec.fit_percent}%</p>
-                    <p className="text-[10px] text-slate-500">indicative fit</p>
+                    <p className="text-2xl font-bold text-accent-300">{rec.fit_percent}%</p>
+                    <p className="text-[10px] text-subtle">indicative fit</p>
                   </div>
                 </div>
 
@@ -189,7 +189,7 @@ export default function AssessmentPage() {
                   <ul className="space-y-1.5">
                     {rec.why.map((reason) => (
                       <li key={reason} className="flex items-start gap-2 text-xs text-slate-300">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-indigo-400" />
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-400" />
                         {reason}
                       </li>
                     ))}
@@ -207,10 +207,10 @@ export default function AssessmentPage() {
 
                 <div className="mt-3">
                   <p className="label">Next steps</p>
-                  <ol className="space-y-1 text-xs text-slate-400">
+                  <ol className="space-y-1 text-xs text-muted">
                     {rec.next_steps.map((step, i) => (
                       <li key={step} className="flex gap-2">
-                        <span className="font-semibold text-indigo-300">{i + 1}.</span> {step}
+                        <span className="font-semibold text-accent-300">{i + 1}.</span> {step}
                       </li>
                     ))}
                   </ol>
@@ -261,14 +261,14 @@ export default function AssessmentPage() {
 
           {history.length > 0 && (
             <section className="card card-pad">
-              <h2 className="mb-3 text-sm font-semibold text-white">Assessment history</h2>
+              <h2 className="mb-3 text-sm font-semibold text-ink">Assessment history</h2>
               <div className="space-y-2">
                 {history.slice(0, 5).map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-canvas/30 px-3 py-2.5 text-xs"
                   >
-                    <span className="text-slate-400">{new Date(item.created_at).toLocaleString()}</span>
+                    <span className="text-muted">{new Date(item.created_at).toLocaleString()}</span>
                     <span className="text-slate-300">
                       {(item.recommendations || []).map((r) => r.title).slice(0, 3).join(' · ')}
                     </span>
@@ -282,17 +282,17 @@ export default function AssessmentPage() {
         <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
           <section className="card card-pad">
             <div className="mb-5">
-              <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+              <div className="flex items-center justify-between text-[11px] font-medium text-subtle">
                 <span>Step {step + 1} of {STEPS.length}</span>
                 <span>{totalSelected} selected</span>
               </div>
               <ProgressBar value={((step + 1) / STEPS.length) * 100} className="mt-2" />
             </div>
 
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-300/80">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-300/80">
               {currentStep.title}
             </p>
-            <h2 className="mt-1 text-xl font-bold text-white">{currentStep.subtitle}</h2>
+            <h2 className="mt-1 text-xl font-bold text-ink">{currentStep.subtitle}</h2>
 
             <div className="mt-5 space-y-6">
               {(currentStep.key === 'interests' || currentStep.key === 'subjects') && (
@@ -350,7 +350,7 @@ export default function AssessmentPage() {
 
               {currentStep.key === 'goals' && (
                 <div className="space-y-3">
-                  <p className="text-sm leading-relaxed text-slate-400">
+                  <p className="text-sm leading-relaxed text-muted">
                     Review what you selected. There are no wrong answers — you can retake this at any time.
                   </p>
                   {Object.entries({
@@ -360,8 +360,8 @@ export default function AssessmentPage() {
                     Preferences: sel('work_preferences'),
                     Goals: sel('goals'),
                   }).map(([label, values]) => (
-                    <div key={label} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
+                    <div key={label} className="rounded-xl border border-line bg-canvas/30 p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-subtle">{label}</p>
                       <p className="mt-1 text-xs text-slate-300">
                         {values.length
                           ? values.map((value) => {
@@ -416,7 +416,7 @@ export default function AssessmentPage() {
                 <DemoBadge />
                 <span className="text-xs font-semibold text-slate-200">How this works</span>
               </div>
-              <p className="text-xs leading-relaxed text-slate-400">
+              <p className="text-xs leading-relaxed text-muted">
                 Your selections are scored against curated role profiles using interests, subject tags, skills, and
                 work preferences. No live AI is required, and nothing is sent to a third party.
               </p>
@@ -425,8 +425,8 @@ export default function AssessmentPage() {
               </InfoNote>
             </section>
             <section className="card card-pad">
-              <h2 className="text-sm font-semibold text-white">A useful mindset</h2>
-              <ul className="mt-2 space-y-2 text-xs leading-relaxed text-slate-400">
+              <h2 className="text-sm font-semibold text-ink">A useful mindset</h2>
+              <ul className="mt-2 space-y-2 text-xs leading-relaxed text-muted">
                 <li>• Careers are broad; a role title is a starting point, not a box.</li>
                 <li>• Try a small project before committing to a long path.</li>
                 <li>• Talk to people doing the work and ask what a normal week looks like.</li>
@@ -439,7 +439,7 @@ export default function AssessmentPage() {
 
       {!result && history.length > 0 && (
         <section className="card card-pad">
-          <h2 className="mb-2 text-sm font-semibold text-white">Previous assessments</h2>
+          <h2 className="mb-2 text-sm font-semibold text-ink">Previous assessments</h2>
           <div className="flex flex-wrap gap-2">
             {history.slice(0, 6).map((item) => (
               <span key={item.id} className="chip text-[11px]">

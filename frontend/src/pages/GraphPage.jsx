@@ -37,7 +37,7 @@ import {
 import { daysLabel, formatDate } from '../lib/format.js';
 
 const TYPE_META = {
-  interest: { icon: Lightbulb, border: 'border-indigo-500/40', bg: 'bg-indigo-500/10', text: 'text-indigo-300' },
+  interest: { icon: Lightbulb, border: 'border-accent-500/40', bg: 'bg-accent-500/10', text: 'text-accent-300' },
   domain: { icon: Compass, border: 'border-cyan-500/40', bg: 'bg-cyan-500/10', text: 'text-cyan-300' },
   role: { icon: Target, border: 'border-violet-500/40', bg: 'bg-violet-500/10', text: 'text-violet-300' },
   skill: { icon: Code2, border: 'border-emerald-500/40', bg: 'bg-emerald-500/10', text: 'text-emerald-300' },
@@ -61,17 +61,17 @@ function CareerNode({ data }) {
   return (
     <div
       className={`w-[228px] rounded-xl border px-3 py-2.5 shadow-lg shadow-black/30 backdrop-blur transition ${meta.border} ${meta.bg} ${
-        data.matched ? 'ring-2 ring-indigo-300/80' : ''
+        data.matched ? 'ring-2 ring-accent-300/80' : ''
       }`}
     >
       <Handle type="target" position={Position.Left} className="!h-2 !w-2 !border-0 !bg-slate-500" />
       <div className="flex items-center gap-1.5">
         <Icon className={`h-3.5 w-3.5 shrink-0 ${meta.text}`} />
-        <span className="truncate text-xs font-semibold text-slate-100">{data.label}</span>
+        <span className="truncate text-xs font-semibold text-ink">{data.label}</span>
       </div>
-      <p className="mt-0.5 truncate text-[10px] text-slate-400">{data.subtitle}</p>
+      <p className="mt-0.5 truncate text-[10px] text-muted">{data.subtitle}</p>
       {data.kind === 'skill' && (
-        <p className="mt-1 text-[9px] font-medium text-slate-500">
+        <p className="mt-1 text-[9px] font-medium text-subtle">
           Your level: {data.level}/3 · {data.status}
         </p>
       )}
@@ -209,11 +209,11 @@ function GraphCanvas({ graph }) {
         .map((edge) => ({
           ...edge,
           type: 'smoothstep',
-          style: { stroke: '#334155', strokeWidth: 1.2 },
+          style: { stroke: 'rgb(var(--line-strong))', strokeWidth: 1.2 },
           label:
             edge.label === 'build' || edge.label === 'can lead to' ? edge.label : undefined,
-          labelStyle: { fill: '#64748b', fontSize: 9 },
-          labelBgStyle: { fill: '#020617' },
+          labelStyle: { fill: 'rgb(var(--subtle))', fontSize: 9 },
+          labelBgStyle: { fill: 'rgb(var(--canvas))' },
           labelBgPadding: [4, 2],
         })),
     [graph.edges, visibleIds]
@@ -272,10 +272,10 @@ function GraphCanvas({ graph }) {
             {kind}
           </span>
           {kind === 'internship' && <DemoBadge />}
-          <span className="text-[11px] text-slate-500">{selected.subtitle}</span>
+          <span className="text-[11px] text-subtle">{selected.subtitle}</span>
         </div>
-        <h3 className="mt-2 text-xl font-bold text-white">{selected.label}</h3>
-        {data.description && <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{data.description}</p>}
+        <h3 className="mt-2 text-xl font-bold text-ink">{selected.label}</h3>
+        {data.description && <p className="mt-1.5 text-sm leading-relaxed text-muted">{data.description}</p>}
         {notice && <Alert type="info" className="mt-3">{notice}</Alert>}
 
         {kind === 'role' && (
@@ -291,14 +291,14 @@ function GraphCanvas({ graph }) {
                     }`}
                   >
                     {skill.name}
-                    <span className="text-slate-500">· {skill.priority}</span>
+                    <span className="text-subtle">· {skill.priority}</span>
                   </span>
                 ))}
               </div>
             </section>
             <section className="mt-4">
               <p className="label">Prerequisites</p>
-              <ul className="space-y-1 text-xs text-slate-400">
+              <ul className="space-y-1 text-xs text-muted">
                 {data.prerequisites?.map((item) => <li key={item}>• {item}</li>)}
               </ul>
             </section>
@@ -307,7 +307,7 @@ function GraphCanvas({ graph }) {
               <ol className="space-y-1 text-xs text-slate-300">
                 {data.growth_path?.map((item, index) => (
                   <li key={item}>
-                    <span className="mr-1.5 text-indigo-300">{index + 1}.</span>
+                    <span className="mr-1.5 text-accent-300">{index + 1}.</span>
                     {item}
                   </li>
                 ))}
@@ -323,7 +323,7 @@ function GraphCanvas({ graph }) {
                       <button
                         key={node.id}
                         type="button"
-                        className="chip hover:border-indigo-400/50"
+                        className="chip hover:border-accent-400/50"
                         onClick={() => setSelectedId(node.id)}
                       >
                         {node.label}
@@ -347,12 +347,12 @@ function GraphCanvas({ graph }) {
         {kind === 'skill' && (
           <>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">Your level</p>
-                <p className="mt-1 text-lg font-bold text-white">{data.level}/3</p>
+              <div className="rounded-xl border border-line bg-canvas/40 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-subtle">Your level</p>
+                <p className="mt-1 text-lg font-bold text-ink">{data.level}/3</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">Status</p>
+              <div className="rounded-xl border border-line bg-canvas/40 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-subtle">Status</p>
                 <p className="mt-1"><StatusBadge status={data.status} /></p>
               </div>
             </div>
@@ -381,10 +381,10 @@ function GraphCanvas({ graph }) {
             </section>
             <section className="mt-4">
               <p className="label">Build steps</p>
-              <ol className="space-y-1 text-xs text-slate-400">
+              <ol className="space-y-1 text-xs text-muted">
                 {data.steps?.map((step, index) => (
                   <li key={step} className="flex gap-2">
-                    <span className="font-semibold text-indigo-300">{index + 1}.</span> {step}
+                    <span className="font-semibold text-accent-300">{index + 1}.</span> {step}
                   </li>
                 ))}
               </ol>
@@ -392,7 +392,7 @@ function GraphCanvas({ graph }) {
             {data.used_by?.length > 0 && (
               <section className="mt-4">
                 <p className="label">Relevant roles</p>
-                <p className="text-xs text-slate-400">{data.used_by.join(' · ')}</p>
+                <p className="text-xs text-muted">{data.used_by.join(' · ')}</p>
               </section>
             )}
           </>
@@ -405,10 +405,10 @@ function GraphCanvas({ graph }) {
               <span className="badge badge-slate">{data.status}</span>
               {data.remote && <span className="badge badge-indigo">Remote</span>}
             </div>
-            <p className="mt-2 text-xs text-slate-400">
+            <p className="mt-2 text-xs text-muted">
               {data.company} · {data.location || 'Location not listed'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-subtle">
               Deadline: {data.deadline ? `${formatDate(data.deadline)} (${daysLabel(data.days_left)})` : 'not listed'}
             </p>
             <section className="mt-4">
@@ -469,10 +469,10 @@ function GraphCanvas({ graph }) {
                   href={resource.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/30 px-3 py-2 text-xs text-slate-300 transition hover:border-indigo-500/40"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-line bg-canvas/30 px-3 py-2 text-xs text-slate-300 transition hover:border-accent-500/40"
                 >
                   <span className="truncate">{resource.title}</span>
-                  <span className="shrink-0 text-[10px] text-slate-500">{resource.free ? 'Free' : 'Paid'}</span>
+                  <span className="shrink-0 text-[10px] text-subtle">{resource.free ? 'Free' : 'Paid'}</span>
                 </a>
               ))}
             </div>
@@ -480,9 +480,9 @@ function GraphCanvas({ graph }) {
         )}
 
         {data.next_steps?.length > 0 && (
-          <section className="mt-4 rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-3">
-            <p className="mb-1 text-xs font-semibold text-indigo-200">Recommended next steps</p>
-            <ul className="space-y-1 text-[11px] leading-relaxed text-slate-400">
+          <section className="mt-4 rounded-xl border border-accent-500/20 bg-accent-500/5 p-3">
+            <p className="mb-1 text-xs font-semibold text-accent-200">Recommended next steps</p>
+            <ul className="space-y-1 text-[11px] leading-relaxed text-muted">
               {data.next_steps.map((step) => <li key={step}>• {step}</li>)}
             </ul>
           </section>
@@ -510,7 +510,7 @@ function GraphCanvas({ graph }) {
       <div className="mb-3 flex flex-col gap-3">
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <input
               className="input pl-9"
               placeholder="Search the graph — Python, Data Analyst, Figma…"
@@ -532,7 +532,7 @@ function GraphCanvas({ graph }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] text-slate-500">
+          <span className="text-[11px] text-subtle">
             {flowNodes.length} nodes · {flowEdges.length} links visible
           </span>
           <div className="ml-auto flex flex-wrap gap-1.5">
@@ -553,7 +553,7 @@ function GraphCanvas({ graph }) {
         </div>
       </div>
 
-      <div className="h-[620px] overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/60">
+      <div className="h-[620px] overflow-hidden rounded-2xl border border-line bg-canvas/60">
         <ReactFlow
           nodes={flowNodes}
           edges={flowEdges}
@@ -569,23 +569,23 @@ function GraphCanvas({ graph }) {
           maxZoom={1.6}
           proOptions={{ hideAttribution: true }}
         >
-          <Background color="#1e293b" gap={22} size={1} />
-          <Controls className="!border-slate-700 !bg-slate-900 !text-slate-300" />
+          <Background color="rgb(var(--line))" gap={22} size={1} />
+          <Controls className="!border-line-strong !bg-surface !text-slate-300" />
           <MiniMap
             nodeColor={(node) => {
               const kind = node.data?.kind;
               return (
-                { interest: '#818cf8', domain: '#22d3ee', role: '#a78bfa', skill: '#34d399', project: '#fbbf24', internship: '#fb7185' }[kind] ||
-                '#64748b'
+                { interest: 'rgb(var(--accent-400))', domain: 'rgb(var(--brand-to))', role: '#a78bfa', skill: '#34d399', project: '#fbbf24', internship: '#fb7185' }[kind] ||
+                'rgb(var(--subtle))'
               );
             }}
             maskColor="rgba(2,6,23,0.75)"
-            className="!bg-slate-900"
+            className="!bg-surface"
           />
         </ReactFlow>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-subtle">
         {Object.entries(TYPE_META).map(([kind, meta]) => (
           <span key={kind} className="flex items-center gap-1.5">
             <span className={`h-2 w-2 rounded-full ${meta.text.replace('text', 'bg')}`} />

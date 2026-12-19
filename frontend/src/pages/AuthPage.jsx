@@ -16,7 +16,7 @@ import {
   User,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { Alert, FullScreenLoader } from '../components/ui.jsx';
+import { Alert, BrandMark, FullScreenLoader } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
 
 function DemoBadge({ label = 'Demo Data' }) {
@@ -283,7 +283,7 @@ export default function AuthPage() {
 
   const credentials = (
     <>
-      <div className="mb-5 flex rounded-xl border border-slate-800 bg-slate-950/60 p-1">
+      <div className="segmented mb-5 flex w-full">
         {[
           { key: 'signin', label: 'Sign in' },
           { key: 'register', label: 'Register' },
@@ -292,9 +292,7 @@ export default function AuthPage() {
             key={tab.key}
             type="button"
             onClick={() => resetState(tab.key)}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
-              mode === tab.key ? 'bg-slate-800 text-white shadow' : 'text-slate-400 hover:text-slate-200'
-            }`}
+            className={`segmented-item flex-1 py-2 text-sm ${mode === tab.key ? 'segmented-item-active' : ''}`}
           >
             {tab.label}
           </button>
@@ -306,7 +304,7 @@ export default function AuthPage() {
           <div>
             <label className="label" htmlFor="full_name">Full name</label>
             <div className="relative">
-              <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
               <input
                 id="full_name"
                 className="input pl-9"
@@ -322,7 +320,7 @@ export default function AuthPage() {
         <div>
           <label className="label" htmlFor="email">Email address</label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <input
               id="email"
               type="email"
@@ -342,14 +340,14 @@ export default function AuthPage() {
               <button
                 type="button"
                 onClick={() => resetState('reset')}
-                className="mb-1.5 text-[11px] font-medium text-indigo-300 hover:text-indigo-200"
+                className="mb-1.5 text-[11px] font-medium text-accent-300 hover:text-accent-200"
               >
                 Forgot password?
               </button>
             )}
           </div>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <input
               id="password"
               type={showPassword ? 'text' : 'password'}
@@ -363,7 +361,7 @@ export default function AuthPage() {
             <button
               type="button"
               onClick={() => setShowPassword((value) => !value)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-subtle hover:text-slate-300"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -386,7 +384,7 @@ export default function AuthPage() {
       </form>
 
       {demoVisible && (
-        <div className="mt-5 border-t border-slate-800 pt-4">
+        <div className="mt-5 border-t border-line pt-4">
           <div className="mb-2 flex items-center gap-2">
             <DemoBadge />
             <span className="text-xs font-semibold text-slate-300">Seeded demo accounts</span>
@@ -409,7 +407,7 @@ export default function AuthPage() {
               <ShieldCheck className="h-3.5 w-3.5" /> Admin demo
             </button>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-2 text-[11px] leading-relaxed text-subtle">
             Demo credentials are documented in the README and seeded only in demo mode.
           </p>
         </div>
@@ -420,8 +418,8 @@ export default function AuthPage() {
   const otpStep = (
     <form onSubmit={handleVerify} className="space-y-4">
       <div>
-        <p className="text-sm font-semibold text-white">Verify your email</p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="text-sm font-semibold text-ink">Verify your email</p>
+        <p className="mt-1 text-xs text-muted">
           {otpInfo?.delivery === 'demo' ? 'Demo mode: code generated for ' : 'We sent a 6-digit code to '}
           <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
         </p>
@@ -458,7 +456,7 @@ export default function AuthPage() {
           onChange={(event) => setOtp(event.target.value.replace(/\D/g, ''))}
           required
         />
-        <p className="mt-1.5 text-[11px] text-slate-500">
+        <p className="mt-1.5 text-[11px] text-subtle">
           Codes expire in {otpInfo?.expires_minutes || 10} minutes and allow up to 5 attempts.
         </p>
       </div>
@@ -480,15 +478,15 @@ export default function AuthPage() {
   const resetRequest = (
     <form onSubmit={handleRequestReset} className="space-y-4">
       <div>
-        <p className="text-sm font-semibold text-white">Reset your password</p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="text-sm font-semibold text-ink">Reset your password</p>
+        <p className="mt-1 text-xs text-muted">
           Enter your account email and we will send a verification code.
         </p>
       </div>
       <div>
         <label className="label" htmlFor="reset-email">Email address</label>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
           <input
             id="reset-email"
             type="email"
@@ -514,8 +512,8 @@ export default function AuthPage() {
   const resetStep = (
     <form onSubmit={handleReset} className="space-y-4">
       <div>
-        <p className="text-sm font-semibold text-white">Set a new password</p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="text-sm font-semibold text-ink">Set a new password</p>
+        <p className="mt-1 text-xs text-muted">
           Enter the code sent to <span className="font-medium text-slate-200">{otpInfo?.email || form.email}</span>.
         </p>
       </div>
@@ -578,42 +576,36 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[1.1fr_0.9fr]">
-      <section className="relative hidden overflow-hidden border-r border-slate-800/70 px-10 py-12 lg:flex lg:flex-col xl:px-16">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
+      <section className="relative hidden overflow-hidden border-r border-line/70 px-10 py-12 lg:flex lg:flex-col xl:px-16">
+        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-accent-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="relative z-10 flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-400 to-cyan-400 shadow-lg shadow-indigo-500/30">
-            <Compass className="h-5 w-5 text-slate-950" />
-          </span>
-          <div>
-            <p className="text-base font-bold text-white">SkillBridge AI</p>
-            <p className="text-[11px] text-slate-400">Discover your career. Build your future.</p>
-          </div>
+        <div className="relative z-10">
+          <BrandMark size="lg" subtitle="Discover your career. Build your future." />
         </div>
 
         <div className="relative z-10 my-auto max-w-xl py-12">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-200">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-accent-500/10 px-3 py-1 text-xs font-medium text-accent-200">
             <Sparkles className="h-3.5 w-3.5" />
             Your career, mapped end to end
           </div>
-          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white xl:text-5xl">
+          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-ink xl:text-5xl">
             Explore paths.
             <br />
-            <span className="bg-gradient-to-r from-indigo-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-accent-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
               Build real evidence.
             </span>
           </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
             SkillBridge AI connects your interests to skills, roles, projects, and internships — then keeps your
             roadmap, resume, and applications in one workspace.
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {FEATURES.map((feature) => (
-              <div key={feature.title} className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3.5">
-                <feature.icon className="mb-2 h-4 w-4 text-indigo-300" />
+              <div key={feature.title} className="rounded-xl border border-line bg-surface/60 p-3.5">
+                <feature.icon className="mb-2 h-4 w-4 text-accent-300" />
                 <p className="text-xs font-semibold text-slate-200">{feature.title}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{feature.text}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-subtle">{feature.text}</p>
               </div>
             ))}
           </div>
@@ -627,8 +619,8 @@ export default function AuthPage() {
           </div>
         </div>
 
-        <div className="relative z-10 rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
-          <p className="text-[11px] leading-relaxed text-slate-500">
+        <div className="relative z-10 rounded-xl border border-line bg-surface/60 p-4">
+          <p className="text-[11px] leading-relaxed text-subtle">
             {demoVisible
               ? 'Demo mode is enabled. Career content is curated and AI/internship results stay clearly marked until live providers are configured. Your saved data is isolated to your account.'
               : 'Real mode is enabled. Verification emails, AI features, and live integrations use your configured production providers. Your saved data is isolated to your account.'}
@@ -637,17 +629,11 @@ export default function AuthPage() {
       </section>
 
       <section className="flex min-h-screen flex-col items-center justify-center px-5 py-10 sm:px-8">
-        <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-400 to-cyan-400">
-            <Compass className="h-4 w-4 text-slate-950" />
-          </span>
-          <div>
-            <p className="text-sm font-bold text-white">SkillBridge AI</p>
-            <p className="text-[10px] text-slate-400">Discover your career. Build your future.</p>
-          </div>
+        <div className="mb-6 lg:hidden">
+          <BrandMark size="md" subtitle="Discover your career. Build your future." />
         </div>
 
-        <div className="w-full max-w-md animate-fade-in rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-2xl backdrop-blur sm:p-7">
+        <div className="card card-pad w-full max-w-md animate-fade-in sm:p-7">
           {step === 'credentials' && (
             <>
               {mode === 'reset' ? resetRequest : credentials}
@@ -656,7 +642,7 @@ export default function AuthPage() {
           {step === 'otp' && otpStep}
           {step === 'reset' && resetStep}
 
-          <p className="mt-6 text-center text-[10px] leading-relaxed text-slate-600">
+          <p className="mt-6 text-center text-[10px] leading-relaxed text-subtle">
             By continuing you agree that career, AI, and internship outputs are estimates, not guarantees.
           </p>
         </div>

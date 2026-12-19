@@ -141,7 +141,7 @@ export default function ExplorerPage() {
       <section className="card card-pad">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <input
               className="input pl-9"
               placeholder="Search roles, skills, or domains — e.g. SQL, design, security"
@@ -169,7 +169,7 @@ export default function ExplorerPage() {
             ))}
           </div>
         </div>
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-subtle">
           Showing {filtered.length} of {roles.length} curated roles. Content is guidance — validate details with
           real job postings.
         </p>
@@ -199,20 +199,20 @@ export default function ExplorerPage() {
               key={role.slug}
               type="button"
               onClick={() => openRole(role.slug)}
-              className="card group p-4 text-left transition hover:border-indigo-500/40 hover:bg-slate-900"
+              className="card group p-4 text-left transition hover:border-accent-500/40 hover:bg-surface"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="badge badge-indigo">{role.domain_name}</span>
-                <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-indigo-300" />
+                <ArrowRight className="h-4 w-4 text-subtle/80 transition group-hover:translate-x-0.5 group-hover:text-accent-300" />
               </div>
-              <h2 className="mt-2.5 text-base font-semibold text-white">{role.title}</h2>
-              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">{role.summary}</p>
+              <h2 className="mt-2.5 text-base font-semibold text-ink">{role.title}</h2>
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{role.summary}</p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {role.skills.slice(0, 3).map((skill) => (
                   <span key={skill.name} className="chip text-[10px]">{skill.name}</span>
                 ))}
                 {role.skills.length > 3 && (
-                  <span className="chip text-[10px] text-slate-500">+{role.skills.length - 3}</span>
+                  <span className="chip text-[10px] text-subtle">+{role.skills.length - 3}</span>
                 )}
               </div>
             </button>
@@ -252,8 +252,8 @@ export default function ExplorerPage() {
                 <span className="badge badge-indigo">{detail.domain_name}</span>
                 <DemoBadge variant="slate" label="Curated" />
               </div>
-              <h3 className="mt-2 text-xl font-bold text-white">{detail.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-400">{detail.summary}</p>
+              <h3 className="mt-2 text-xl font-bold text-ink">{detail.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{detail.summary}</p>
             </section>
 
             <section>
@@ -261,7 +261,7 @@ export default function ExplorerPage() {
               <ul className="space-y-2">
                 {detail.responsibilities.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-slate-300">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-400" />
                     {item}
                   </li>
                 ))}
@@ -271,19 +271,19 @@ export default function ExplorerPage() {
             <section>
               <div className="mb-2 flex items-center justify-between">
                 <p className="label mb-0">Required skills</p>
-                <span className="text-[10px] text-slate-500">hours are indicative</span>
+                <span className="text-[10px] text-subtle">hours are indicative</span>
               </div>
               <div className="space-y-1.5">
                 {detail.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/30 px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-line bg-canvas/30 px-3 py-2"
                   >
                     <span className="flex items-center gap-2 text-xs font-medium text-slate-200">
                       {skill.name}
                       <StatusBadge status={skill.priority} />
                     </span>
-                    <span className="text-[11px] text-slate-500">~{skill.hours} hrs</span>
+                    <span className="text-[11px] text-subtle">~{skill.hours} hrs</span>
                   </div>
                 ))}
               </div>
@@ -293,7 +293,7 @@ export default function ExplorerPage() {
               <p className="label">Prerequisites</p>
               <ul className="space-y-1.5">
                 {detail.prerequisites.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-xs text-slate-400">
+                  <li key={item} className="flex items-start gap-2 text-xs text-muted">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-500" />
                     {item}
                   </li>
@@ -303,10 +303,10 @@ export default function ExplorerPage() {
 
             <section>
               <p className="label">Growth path</p>
-              <ol className="relative space-y-2 border-l border-slate-800 pl-4">
+              <ol className="relative space-y-2 border-l border-line pl-4">
                 {detail.growth_path.map((step) => (
                   <li key={step} className="relative text-xs text-slate-300">
-                    <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-indigo-400 ring-2 ring-slate-900" />
+                    <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full bg-accent-400 ring-2 ring-slate-900" />
                     {step}
                   </li>
                 ))}
@@ -321,7 +321,7 @@ export default function ExplorerPage() {
                     <button
                       key={related.slug}
                       type="button"
-                      className="chip hover:border-indigo-400/50 hover:text-indigo-200"
+                      className="chip hover:border-accent-400/50 hover:text-accent-200"
                       onClick={() => openRole(related.slug)}
                     >
                       {related.title}
@@ -341,16 +341,16 @@ export default function ExplorerPage() {
                       href={resource.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-start justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2.5 transition hover:border-indigo-500/40"
+                      className="flex items-start justify-between gap-3 rounded-xl border border-line bg-canvas/30 px-3 py-2.5 transition hover:border-accent-500/40"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-xs font-semibold text-slate-200">{resource.title}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-500">
+                        <p className="mt-0.5 text-[11px] text-subtle">
                           {resource.provider} · {resource.type} · {resource.free ? 'Free' : 'Paid'} · verified{' '}
                           {resource.last_verified}
                         </p>
                       </div>
-                      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
+                      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" />
                     </a>
                   ))}
                 </div>
@@ -362,12 +362,12 @@ export default function ExplorerPage() {
                 <p className="label">Portfolio projects</p>
                 <div className="space-y-2">
                   {detail.projects_detail.map((project) => (
-                    <div key={project.id} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                    <div key={project.id} className="rounded-xl border border-line bg-canvas/30 p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold text-slate-100">{project.title}</p>
+                        <p className="text-xs font-semibold text-ink">{project.title}</p>
                         <span className="badge badge-slate">{project.level}</span>
                       </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{project.description}</p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-subtle">{project.description}</p>
                       <div className="mt-2 flex flex-wrap gap-1">
                         {project.stack.map((tech) => (
                           <span key={tech} className="chip text-[10px]">{tech}</span>
@@ -379,11 +379,11 @@ export default function ExplorerPage() {
               </section>
             )}
 
-            <section className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+            <section className="rounded-xl border border-line bg-canvas/30 p-3">
               <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-200">
-                <Briefcase className="h-3.5 w-3.5 text-indigo-300" /> Outlook
+                <Briefcase className="h-3.5 w-3.5 text-accent-300" /> Outlook
               </p>
-              <p className="text-[11px] leading-relaxed text-slate-500">{detail.outlook}</p>
+              <p className="text-[11px] leading-relaxed text-subtle">{detail.outlook}</p>
             </section>
 
             <InfoNote>

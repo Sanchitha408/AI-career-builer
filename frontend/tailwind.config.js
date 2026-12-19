@@ -1,31 +1,75 @@
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
+        // Semantic tokens backed by CSS variables in src/index.css
+        canvas: token('canvas'),
+        surface: {
+          DEFAULT: token('surface'),
+          2: token('surface-2'),
+        },
+        sidebar: token('sidebar'),
+        modal: token('modal'),
+        line: {
+          DEFAULT: token('line'),
+          strong: token('line-strong'),
+        },
+        ink: token('ink'),
+        muted: token('muted'),
+        subtle: token('subtle'),
+        accent: {
+          DEFAULT: token('accent-500'),
+          50: token('accent-50'),
+          100: token('accent-100'),
+          200: token('accent-200'),
+          300: token('accent-300'),
+          400: token('accent-400'),
+          500: token('accent-500'),
+          600: token('accent-600'),
+          700: token('accent-700'),
+          800: token('accent-800'),
+          900: token('accent-900'),
+          950: token('accent-950'),
+        },
+        success: token('success'),
+        warning: token('warning'),
+        danger: token('danger'),
+
+        // Legacy palettes point at the same tokens so existing utility classes
+        // resolve through the single design system.
+        slate: {
+          50: 'rgb(248 250 252 / <alpha-value>)',
+          100: token('ink'),
+          200: 'rgb(226 232 240 / <alpha-value>)',
+          300: 'rgb(203 213 225 / <alpha-value>)',
+          400: token('muted'),
+          500: token('subtle'),
+          600: 'rgb(71 85 105 / <alpha-value>)',
+          700: token('line-strong'),
+          800: token('line'),
+          900: token('surface'),
+          950: token('canvas'),
+        },
+        indigo: {
+          50: token('accent-50'),
+          100: token('accent-100'),
+          200: token('accent-200'),
+          300: token('accent-300'),
+          400: token('accent-400'),
+          500: token('accent-500'),
+          600: token('accent-600'),
+          700: token('accent-700'),
+          800: token('accent-800'),
+          900: token('accent-900'),
+          950: token('accent-950'),
         },
       },
       fontFamily: {
         sans: [
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'Segoe UI',
-          'Roboto',
-          'Helvetica Neue',
-          'Arial',
-          'sans-serif',
-        ],
-        editorial: [
           '"Inter Tight"',
           'Inter',
           'ui-sans-serif',
@@ -37,7 +81,6 @@ export default {
           'Arial',
           'sans-serif',
         ],
-        serif: ['"Instrument Serif"', 'Georgia', 'Cambria', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       keyframes: {

@@ -166,7 +166,7 @@ export default function RoadmapPage() {
           </div>
           <div>
             <label className="label" htmlFor="roadmap-hours">
-              Weekly study hours <span className="ml-1 normal-case text-slate-500">({hours}h)</span>
+              Weekly study hours <span className="ml-1 normal-case text-subtle">({hours}h)</span>
             </label>
             <input
               id="roadmap-hours"
@@ -175,9 +175,9 @@ export default function RoadmapPage() {
               max="40"
               value={hours}
               onChange={(event) => setHours(Number(event.target.value))}
-              className="mt-2 w-full accent-indigo-500"
+              className="mt-2 w-full range"
             />
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-subtle">
               Estimates update as you change hours. Progress is kept per role.
             </p>
           </div>
@@ -203,17 +203,17 @@ export default function RoadmapPage() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <Map className="h-4 w-4 text-indigo-300" />
-                  <h2 className="text-lg font-bold text-white">{roadmap.role_title}</h2>
+                  <Map className="h-4 w-4 text-accent-300" />
+                  <h2 className="text-lg font-bold text-ink">{roadmap.role_title}</h2>
                   <span className="badge badge-slate">{roadmap.domain_name}</span>
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-muted">
                   {roadmap.greeting} You have completed {roadmap.completed_items} of {roadmap.total_items} items.
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-3xl font-bold text-indigo-300">{roadmap.progress_percent}%</p>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-3xl font-bold text-accent-300">{roadmap.progress_percent}%</p>
+                <p className="text-[10px] text-subtle">
                   ~{roadmap.estimated_total_weeks} weeks · {roadmap.estimated_total_hours} hrs
                 </p>
               </div>
@@ -223,12 +223,12 @@ export default function RoadmapPage() {
             {roadmap.resume_item && (
               <div
                 ref={resumeRef}
-                className="mt-4 flex flex-col gap-3 rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-4 sm:flex-row sm:items-center"
+                className="mt-4 flex flex-col gap-3 rounded-xl border border-accent-500/30 bg-accent-500/5 p-4 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-300/80">Resume where you left off</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">{roadmap.resume_item.title}</p>
-                  <p className="text-xs text-slate-400">{roadmap.resume_item.stage_title} stage</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-accent-300/80">Resume where you left off</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ink">{roadmap.resume_item.title}</p>
+                  <p className="text-xs text-muted">{roadmap.resume_item.stage_title} stage</p>
                 </div>
                 <button type="button" className="btn btn-primary btn-sm shrink-0" onClick={scrollToResume}>
                   Continue <ArrowRight className="h-3.5 w-3.5" />
@@ -241,19 +241,19 @@ export default function RoadmapPage() {
           <div className="space-y-4">
             {roadmap.stages.map((stage, stageIndex) => (
               <section key={stage.key} className="card overflow-hidden">
-                <div className="border-b border-slate-800 bg-slate-900/40 px-5 py-4">
+                <div className="border-b border-line bg-surface/40 px-5 py-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-500/15 text-xs font-bold text-indigo-200 ring-1 ring-indigo-500/30">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-500/15 text-xs font-bold text-accent-200 ring-1 ring-accent-500/30">
                         {stageIndex + 1}
                       </span>
                       <div>
-                        <h3 className="text-sm font-semibold text-white">{stage.title}</h3>
-                        <p className="text-xs text-slate-500">{stage.description}</p>
+                        <h3 className="text-sm font-semibold text-ink">{stage.title}</h3>
+                        <p className="text-xs text-subtle">{stage.description}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="flex items-center gap-1 text-[11px] text-slate-500">
+                      <span className="flex items-center gap-1 text-[11px] text-subtle">
                         <Clock className="h-3 w-3" /> ~{stage.estimated_weeks} wks · {stage.estimated_hours} hrs
                       </span>
                       <span className="text-xs font-semibold text-slate-300">
@@ -265,13 +265,13 @@ export default function RoadmapPage() {
                   <div className="mt-2 flex flex-wrap gap-2">
                     {stage.milestones.map((milestone) => (
                       <span key={milestone} className="chip text-[10px]">
-                        <CheckCircle2 className="h-3 w-3 text-slate-500" /> {milestone}
+                        <CheckCircle2 className="h-3 w-3 text-subtle" /> {milestone}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="divide-y divide-slate-800/70">
+                <div className="divide-y divide-line/70">
                   {stage.items.map((item) => {
                     const Icon = TYPE_ICONS[item.type] || BookOpen;
                     const busy = toggling === item.key;
@@ -287,30 +287,30 @@ export default function RoadmapPage() {
                           type="button"
                           onClick={() => toggleItem(item.key, !item.completed)}
                           disabled={busy}
-                          className="mt-0.5 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                          className="mt-0.5 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
                           aria-label={item.completed ? `Mark ${item.title} incomplete` : `Mark ${item.title} complete`}
                         >
                           {busy ? (
-                            <Loader2 className="h-4 w-4 animate-spin text-indigo-300" />
+                            <Loader2 className="h-4 w-4 animate-spin text-accent-300" />
                           ) : item.completed ? (
                             <CheckCircle2 className="h-5 w-5 text-emerald-400" />
                           ) : (
-                            <Circle className="h-5 w-5 text-slate-600 transition hover:text-indigo-300" />
+                            <Circle className="h-5 w-5 text-subtle/80 transition hover:text-accent-300" />
                           )}
                         </button>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className={`text-sm font-medium ${item.completed ? 'text-slate-400 line-through' : 'text-slate-100'}`}>
+                            <p className={`text-sm font-medium ${item.completed ? 'text-muted line-through' : 'text-ink'}`}>
                               {item.title}
                             </p>
                             <span className="badge badge-slate">{item.type}</span>
                             {item.priority && item.priority !== 'core' && (
-                              <span className="text-[10px] text-slate-600">{item.priority}</span>
+                              <span className="text-[10px] text-subtle/80">{item.priority}</span>
                             )}
                           </div>
-                          <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{item.description}</p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-subtle">{item.description}</p>
                           <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px]">
-                            <span className="flex items-center gap-1 text-slate-500">
+                            <span className="flex items-center gap-1 text-subtle">
                               <Clock className="h-3 w-3" /> ~{item.hours} hrs
                             </span>
                             {item.resource && (
@@ -318,25 +318,25 @@ export default function RoadmapPage() {
                                 href={item.resource.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-indigo-300 hover:text-indigo-200"
+                                className="inline-flex items-center gap-1 text-accent-300 hover:text-accent-200"
                               >
                                 <ExternalLink className="h-3 w-3" /> {item.resource.title}
                               </a>
                             )}
                           </div>
                           {item.project && (
-                            <details className="mt-2 rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2">
+                            <details className="mt-2 rounded-lg border border-line bg-canvas/40 px-3 py-2">
                               <summary className="cursor-pointer text-[11px] font-medium text-slate-300">
                                 Build steps · {item.project.stack.join(' · ')}
                               </summary>
-                              <ol className="mt-2 space-y-1 text-[11px] text-slate-400">
+                              <ol className="mt-2 space-y-1 text-[11px] text-muted">
                                 {item.project.steps.map((step, index) => (
                                   <li key={step} className="flex gap-2">
-                                    <span className="font-semibold text-indigo-300">{index + 1}.</span> {step}
+                                    <span className="font-semibold text-accent-300">{index + 1}.</span> {step}
                                   </li>
                                 ))}
                               </ol>
-                              <p className="mt-2 text-[10px] text-slate-600">
+                              <p className="mt-2 text-[10px] text-subtle/80">
                                 Features: {item.project.features.join(' · ')}
                               </p>
                             </details>

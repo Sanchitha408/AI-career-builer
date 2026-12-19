@@ -38,11 +38,11 @@ import {
 } from '../components/ui.jsx';
 
 const TOOLTIP_STYLE = {
-  backgroundColor: '#0f172a',
-  border: '1px solid #334155',
+  backgroundColor: 'rgb(var(--surface))',
+  border: '1px solid rgb(var(--line-strong))',
   borderRadius: 10,
   fontSize: 12,
-  color: '#e2e8f0',
+  color: 'rgb(var(--ink))',
 };
 
 export default function DashboardPage() {
@@ -101,7 +101,7 @@ export default function DashboardPage() {
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="section-title">Career readiness</p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-subtle">
                 A blended estimate from skills, roadmap, resume, interviews, and applications.
               </p>
             </div>
@@ -116,8 +116,8 @@ export default function DashboardPage() {
                 <div key={item.name}>
                   <div className="mb-1 flex items-center justify-between text-xs">
                     <span className="font-medium text-slate-300">{item.name}</span>
-                    <span className="text-slate-500">
-                      {item.value}% <span className="text-slate-600">· weight {item.weight}%</span>
+                    <span className="text-subtle">
+                      {item.value}% <span className="text-subtle/80">· weight {item.weight}%</span>
                     </span>
                   </div>
                   <ProgressBar
@@ -126,7 +126,7 @@ export default function DashboardPage() {
                       item.value >= 70
                         ? 'bg-emerald-400'
                         : item.value >= 40
-                          ? 'bg-indigo-400'
+                          ? 'bg-accent-400'
                           : 'bg-amber-400'
                     }
                   />
@@ -141,15 +141,15 @@ export default function DashboardPage() {
           <section className="card card-pad">
             <div className="flex items-center justify-between gap-2">
               <p className="section-title">Target role</p>
-              <Link to="/app/explorer" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+              <Link to="/app/explorer" className="text-xs font-medium text-accent-300 hover:text-accent-200">
                 Change
               </Link>
             </div>
             {target_role ? (
               <>
-                <p className="mt-2 text-xl font-bold text-white">{target_role.title}</p>
-                <p className="text-xs text-indigo-300/80">{target_role.domain_name}</p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">{target_role.summary}</p>
+                <p className="mt-2 text-xl font-bold text-ink">{target_role.title}</p>
+                <p className="text-xs text-accent-300/80">{target_role.domain_name}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{target_role.summary}</p>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <Link to="/app/simulator" className="btn btn-secondary btn-sm">
                     <Route className="h-3.5 w-3.5" /> Skill gap
@@ -162,7 +162,7 @@ export default function DashboardPage() {
             ) : (
               <div className="mt-3">
                 <p className="text-sm text-slate-300">No target role yet.</p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-subtle">
                   Set a direction to unlock a precise readiness score and roadmap.
                 </p>
                 <Link to="/app/explorer" className="btn btn-primary btn-sm mt-3">
@@ -183,8 +183,8 @@ export default function DashboardPage() {
 
       <section>
         <div className="mb-3 flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-indigo-300" />
-          <h2 className="text-sm font-semibold text-white">Personalised next steps</h2>
+          <Sparkles className="h-4 w-4 text-accent-300" />
+          <h2 className="text-sm font-semibold text-ink">Personalised next steps</h2>
           <DemoBadge variant="slate" label="Rule-based" />
         </div>
         {readiness.recommendations.length ? (
@@ -193,11 +193,11 @@ export default function DashboardPage() {
               <Link
                 key={rec.title}
                 to={rec.href}
-                className="card group p-4 transition hover:border-indigo-500/40 hover:bg-slate-900"
+                className="card group p-4 transition hover:border-accent-500/40 hover:bg-surface"
               >
-                <p className="text-sm font-semibold text-slate-100">{rec.title}</p>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{rec.description}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-indigo-300">
+                <p className="text-sm font-semibold text-ink">{rec.title}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">{rec.description}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent-300">
                   {rec.cta}
                   <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
                 </span>
@@ -217,7 +217,7 @@ export default function DashboardPage() {
         <section className="card card-pad">
           <div className="mb-3 flex items-center justify-between gap-2">
             <p className="section-title">Skill progress</p>
-            <Link to="/app/simulator" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+            <Link to="/app/simulator" className="text-xs font-medium text-accent-300 hover:text-accent-200">
               Analyze gap
             </Link>
           </div>
@@ -230,13 +230,13 @@ export default function DashboardPage() {
                       {skill.name}
                       {skill.priority === 'core' && <span className="badge badge-indigo">Core</span>}
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-subtle">
                       {['Not started', 'Beginner', 'Developing', 'Confident'][skill.level] || 'Not started'}
                     </span>
                   </div>
                   <ProgressBar
                     value={(skill.level / 3) * 100}
-                    barClassName={skill.level >= 3 ? 'bg-emerald-400' : skill.level >= 2 ? 'bg-indigo-400' : 'bg-amber-400'}
+                    barClassName={skill.level >= 3 ? 'bg-emerald-400' : skill.level >= 2 ? 'bg-accent-400' : 'bg-amber-400'}
                   />
                 </div>
               ))}
@@ -256,7 +256,7 @@ export default function DashboardPage() {
           <div className="mb-3 flex items-center justify-between gap-2">
             <p className="section-title">Active roadmap</p>
             {roadmap && (
-              <Link to="/app/roadmap" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+              <Link to="/app/roadmap" className="text-xs font-medium text-accent-300 hover:text-accent-200">
                 Open roadmap
               </Link>
             )}
@@ -265,29 +265,29 @@ export default function DashboardPage() {
             <>
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-base font-semibold text-white">{roadmap.role_title}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-base font-semibold text-ink">{roadmap.role_title}</p>
+                  <p className="text-xs text-subtle">
                     {roadmap.completed_items}/{roadmap.total_items} items · ~{roadmap.estimated_total_weeks} weeks at{' '}
                     {roadmap.weekly_hours} hrs/week
                   </p>
                 </div>
-                <span className="text-lg font-bold text-indigo-300">{roadmap.progress_percent}%</span>
+                <span className="text-lg font-bold text-accent-300">{roadmap.progress_percent}%</span>
               </div>
               <ProgressBar value={roadmap.progress_percent} className="mt-2" />
               {roadmap.resume_item && (
-                <div className="mt-3 rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-300/80">Continue here</p>
+                <div className="mt-3 rounded-xl border border-accent-500/20 bg-accent-500/5 p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-accent-300/80">Continue here</p>
                   <p className="mt-0.5 text-sm font-medium text-slate-200">{roadmap.resume_item.title}</p>
-                  <p className="text-xs text-slate-500">{roadmap.resume_item.stage_title} stage</p>
+                  <p className="text-xs text-subtle">{roadmap.resume_item.stage_title} stage</p>
                 </div>
               )}
               <div className="mt-4 h-[170px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={roadmap.stages} barSize={26} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" vertical={false} />
                     <XAxis
                       dataKey="title"
-                      tick={{ fill: '#94a3b8', fontSize: 10 }}
+                      tick={{ fill: 'rgb(var(--muted))', fontSize: 10 }}
                       axisLine={false}
                       tickLine={false}
                     />
@@ -297,11 +297,11 @@ export default function DashboardPage() {
                       cursor={{ fill: 'rgba(99,102,241,0.08)' }}
                       formatter={(value) => [`${value}%`, 'Progress']}
                     />
-                    <Bar dataKey="progress_percent" radius={[6, 6, 0, 0]} fill="#6366f1" />
+                    <Bar dataKey="progress_percent" radius={[6, 6, 0, 0]} fill="rgb(var(--accent-500))" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-600">{roadmap.disclaimer}</p>
+              <p className="mt-2 text-[10px] leading-relaxed text-subtle/80">{roadmap.disclaimer}</p>
             </>
           ) : (
             <EmptyState
@@ -319,12 +319,12 @@ export default function DashboardPage() {
         <section className="card card-pad">
           <div className="mb-3 flex items-center justify-between gap-2">
             <p className="section-title">Matched internships</p>
-            <Link to="/app/internships" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+            <Link to="/app/internships" className="text-xs font-medium text-accent-300 hover:text-accent-200">
               View all
             </Link>
           </div>
           {data.matched_internships.length ? (
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-line">
               {data.matched_internships.map((item) => (
                 <Link
                   key={item.id}
@@ -332,11 +332,11 @@ export default function DashboardPage() {
                   className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-slate-100">{item.title}</p>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-sm font-semibold text-ink">{item.title}</p>
+                    <p className="truncate text-xs text-subtle">
                       {item.company} · {item.remote ? 'Remote' : item.location}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-600">
+                    <p className="mt-0.5 text-[11px] text-subtle/80">
                       {item.deadline ? formatDate(item.deadline) : 'Deadline not listed'} · {daysLabel(item.days_left)}
                     </p>
                   </div>
@@ -352,12 +352,12 @@ export default function DashboardPage() {
         <section className="card card-pad">
           <div className="mb-3 flex items-center justify-between gap-2">
             <p className="section-title">Saved learning</p>
-            <Link to="/app/resources" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+            <Link to="/app/resources" className="text-xs font-medium text-accent-300 hover:text-accent-200">
               Resource hub
             </Link>
           </div>
           {data.saved_resources.length ? (
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-line">
               {data.saved_resources.map((resource) => (
                 <a
                   key={resource.id}
@@ -368,7 +368,7 @@ export default function DashboardPage() {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-slate-200">{resource.title}</p>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-xs text-subtle">
                       {resource.provider} · {resource.type.replace('-', ' ')}
                     </p>
                   </div>
@@ -392,11 +392,11 @@ export default function DashboardPage() {
         <section className="card card-pad">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Target className="h-4 w-4 text-indigo-300" />
-              <p className="text-sm font-semibold text-white">From your assessment</p>
+              <Target className="h-4 w-4 text-accent-300" />
+              <p className="text-sm font-semibold text-ink">From your assessment</p>
               <DemoBadge variant="slate" label="Exploration" />
             </div>
-            <Link to="/app/assessment" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+            <Link to="/app/assessment" className="text-xs font-medium text-accent-300 hover:text-accent-200">
               Retake
             </Link>
           </div>
@@ -405,13 +405,13 @@ export default function DashboardPage() {
               <Link
                 key={rec.slug}
                 to={`/app/explorer?role=${rec.slug}`}
-                className="rounded-xl border border-slate-800 bg-slate-950/40 p-3.5 transition hover:border-indigo-500/40"
+                className="rounded-xl border border-line bg-canvas/40 p-3.5 transition hover:border-accent-500/40"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-slate-100">{rec.title}</p>
-                  <span className="text-xs font-bold text-indigo-300">{rec.fit_percent}%</span>
+                  <p className="text-sm font-semibold text-ink">{rec.title}</p>
+                  <span className="text-xs font-bold text-accent-300">{rec.fit_percent}%</span>
                 </div>
-                <p className="mt-1 line-clamp-2 text-xs text-slate-500">{rec.summary}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-subtle">{rec.summary}</p>
               </Link>
             ))}
           </div>

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { ArrowRight, Compass, Loader2, LogOut, Sparkles, User } from 'lucide-react';
+import { ArrowRight, Loader2, LogOut, Sparkles, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../lib/api.js';
-import { Alert, DemoBadge, FullScreenLoader } from '../components/ui.jsx';
+import { Alert, BrandMark, DemoBadge, FullScreenLoader } from '../components/ui.jsx';
 
 const INTERESTS = [
   { value: 'technology', label: 'Technology' },
@@ -88,16 +88,8 @@ export default function OnboardingPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="flex items-center justify-between border-b border-slate-800/70 px-5 py-4 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-400 to-cyan-400">
-            <Compass className="h-4 w-4 text-slate-950" />
-          </span>
-          <div>
-            <p className="text-sm font-bold text-white">SkillBridge AI</p>
-            <p className="text-[10px] text-slate-400">Account setup</p>
-          </div>
-        </div>
+      <div className="flex items-center justify-between border-b border-line/70 px-5 py-4 sm:px-8">
+        <BrandMark size="md" subtitle="Account setup" />
         <button type="button" onClick={signOut} className="btn btn-ghost btn-sm">
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </button>
@@ -108,10 +100,10 @@ export default function OnboardingPage() {
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-200">
             <Sparkles className="h-3.5 w-3.5" /> Email verified
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Welcome, {user.email.split('@')[0]}.
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
             Before your workspace unlocks, set up your name and pick an optional starting direction. You can change
             everything later — this only personalises your dashboard and recommendations.
           </p>
@@ -120,8 +112,8 @@ export default function OnboardingPage() {
         <form onSubmit={submit} className="space-y-5">
           <div className="card card-pad">
             <div className="mb-4 flex items-center gap-2">
-              <User className="h-4 w-4 text-indigo-300" />
-              <h2 className="text-sm font-semibold text-slate-100">Your name</h2>
+              <User className="h-4 w-4 text-accent-300" />
+              <h2 className="text-sm font-semibold text-ink">Your name</h2>
               <span className="badge badge-indigo">Required</span>
             </div>
             <label className="label" htmlFor="onboarding-name">Full name</label>
@@ -134,14 +126,14 @@ export default function OnboardingPage() {
               autoComplete="name"
               required
             />
-            <p className="mt-2 text-[11px] text-slate-500">Used for greetings, reports, and your resume workspace.</p>
+            <p className="mt-2 text-[11px] text-subtle">Used for greetings, reports, and your resume workspace.</p>
           </div>
 
           <div className="card card-pad">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-slate-100">Starting direction</h2>
-                <p className="mt-0.5 text-xs text-slate-500">Optional — choose a role or leave it open.</p>
+                <h2 className="text-sm font-semibold text-ink">Starting direction</h2>
+                <p className="mt-0.5 text-xs text-subtle">Optional — choose a role or leave it open.</p>
               </div>
               <DemoBadge variant="slate" label="Optional" />
             </div>
@@ -173,7 +165,7 @@ export default function OnboardingPage() {
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-3 text-[11px] leading-relaxed text-subtle">
               These help the Career Assessment and Copilot start with context. Choosing a role here does not lock you
               into a single career path.
             </p>
@@ -185,7 +177,7 @@ export default function OnboardingPage() {
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
             Enter my workspace
           </button>
-          <p className="text-center text-[11px] leading-relaxed text-slate-600">
+          <p className="text-center text-[11px] leading-relaxed text-subtle">
             Your profile, progress, notes, resumes, and applications are stored in your account only.
           </p>
         </form>

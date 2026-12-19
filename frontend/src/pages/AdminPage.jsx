@@ -47,9 +47,9 @@ function ListingRow({ item, onVerify, onUpdate, busyId }) {
             <StatusBadge status={item.verified ? 'verified' : 'unverified'} />
             {item.demo && <DemoBadge label="Demo" />}
           </div>
-          <h3 className="text-sm font-semibold text-white">{item.title}</h3>
-          <p className="text-xs text-slate-400">{item.company} · {item.source}</p>
-          <p className="mt-1 text-[11px] text-slate-500">
+          <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
+          <p className="text-xs text-muted">{item.company} · {item.source}</p>
+          <p className="mt-1 text-[11px] text-subtle">
             posted {formatDate(item.posted_at)} · deadline {item.deadline ? formatDate(item.deadline) : 'not listed'} · verified{' '}
             {formatDate(item.last_verified)}
           </p>
@@ -207,8 +207,8 @@ export default function AdminPage() {
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 ring-1 ring-amber-500/30">
             <ShieldAlert className="h-6 w-6 text-amber-300" />
           </span>
-          <h2 className="mt-3 text-lg font-semibold text-white">This area is restricted</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+          <h2 className="mt-3 text-lg font-semibold text-ink">This area is restricted</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
             Only accounts with the admin flag can manage internship sources, sync logs, verification, and curated
             learning resources.
           </p>
@@ -375,13 +375,13 @@ export default function AdminPage() {
               <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
                 <section className="card card-pad">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-semibold text-white">What needs attention</h2>
+                    <h2 className="text-sm font-semibold text-ink">What needs attention</h2>
                     <DemoBadge variant="slate" label="Ops" />
                   </div>
                   <div className="space-y-2">
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2.5 text-left text-xs hover:border-amber-500/30"
+                      className="flex w-full items-center justify-between rounded-xl border border-line bg-canvas/30 px-3 py-2.5 text-left text-xs hover:border-amber-500/30"
                       onClick={() => setTab('listings')}
                     >
                       <span className="text-slate-300">{summary.internships.unverified} listings await verification</span>
@@ -389,7 +389,7 @@ export default function AdminPage() {
                     </button>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2.5 text-left text-xs hover:border-rose-500/30"
+                      className="flex w-full items-center justify-between rounded-xl border border-line bg-canvas/30 px-3 py-2.5 text-left text-xs hover:border-rose-500/30"
                       onClick={() => setTab('listings')}
                     >
                       <span className="text-slate-300">
@@ -399,7 +399,7 @@ export default function AdminPage() {
                     </button>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2.5 text-left text-xs hover:border-indigo-500/30"
+                      className="flex w-full items-center justify-between rounded-xl border border-line bg-canvas/30 px-3 py-2.5 text-left text-xs hover:border-accent-500/30"
                       onClick={() => setTab('resources')}
                     >
                       <span className="text-slate-300">{summary.resources.unverified} resources need a verification check</span>
@@ -407,8 +407,8 @@ export default function AdminPage() {
                     </button>
                   </div>
                   <div className="mt-4 grid gap-2 sm:grid-cols-3">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                      <p className="text-[10px] uppercase tracking-wider text-slate-500">Email</p>
+                    <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                      <p className="text-[10px] uppercase tracking-wider text-subtle">Email</p>
                       <p className="mt-1 text-xs font-semibold text-slate-200">
                         {summary.integrations.email === 'smtp'
                           ? 'SMTP configured'
@@ -417,8 +417,8 @@ export default function AdminPage() {
                             : 'Not configured'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                      <p className="text-[10px] uppercase tracking-wider text-slate-500">AI</p>
+                    <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                      <p className="text-[10px] uppercase tracking-wider text-subtle">AI</p>
                       <p className="mt-1 text-xs font-semibold text-slate-200">
                         {summary.integrations.ai === 'live'
                           ? 'Live model'
@@ -427,8 +427,8 @@ export default function AdminPage() {
                             : 'Not configured'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                      <p className="text-[10px] uppercase tracking-wider text-slate-500">Internships</p>
+                    <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                      <p className="text-[10px] uppercase tracking-wider text-subtle">Internships</p>
                       <p className="mt-1 text-xs font-semibold text-slate-200">
                         {summary.integrations.internship_feed === 'live'
                           ? 'Live feed'
@@ -441,20 +441,20 @@ export default function AdminPage() {
                 </section>
 
                 <section className="card card-pad">
-                  <h2 className="mb-3 text-sm font-semibold text-white">Latest sync</h2>
+                  <h2 className="mb-3 text-sm font-semibold text-ink">Latest sync</h2>
                   {summary.latest_log ? (
                     <div>
                       <div className="flex items-center gap-2">
                         <StatusBadge status={summary.latest_log.status === 'success' ? 'active' : 'missing'} />
                         <span className="text-xs font-medium text-slate-300">{summary.latest_log.source}</span>
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-400">{summary.latest_log.message}</p>
-                      <p className="mt-1 text-[11px] text-slate-600">
+                      <p className="mt-2 text-xs leading-relaxed text-muted">{summary.latest_log.message}</p>
+                      <p className="mt-1 text-[11px] text-subtle/80">
                         {formatDateTime(summary.latest_log.created_at)} · {summary.latest_log.items} items
                       </p>
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500">No sync runs yet.</p>
+                    <p className="text-xs text-subtle">No sync runs yet.</p>
                   )}
                   <InfoNote className="mt-3">
                     A live feed only syncs when a permitted API is configured and requires the admin trigger.
@@ -464,7 +464,7 @@ export default function AdminPage() {
               </div>
 
               <section className="card card-pad">
-                <h2 className="mb-3 text-sm font-semibold text-white">Recent logs</h2>
+                <h2 className="mb-3 text-sm font-semibold text-ink">Recent logs</h2>
                 <div className="table-wrap">
                   <table className="table-base">
                     <thead>
@@ -483,11 +483,11 @@ export default function AdminPage() {
                           <td>{log.source}</td>
                           <td><StatusBadge status={log.status === 'success' ? 'active' : 'missing'} /></td>
                           <td>{log.items}</td>
-                          <td className="max-w-md text-xs text-slate-400">{log.message}</td>
+                          <td className="max-w-md text-xs text-muted">{log.message}</td>
                         </tr>
                       ))}
                       {logs.length === 0 && (
-                        <tr><td colSpan={5} className="text-center text-slate-500">No logs yet.</td></tr>
+                        <tr><td colSpan={5} className="text-center text-subtle">No logs yet.</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -510,11 +510,11 @@ export default function AdminPage() {
                     <RefreshCw className="h-4 w-4" /> Refresh
                   </button>
                 </div>
-                <div className="flex flex-wrap gap-4 text-xs text-slate-400">
+                <div className="flex flex-wrap gap-4 text-xs text-muted">
                   <label className="flex items-center gap-2">
                     <input
                       type="checkbox"
-                      className="h-3.5 w-3.5 accent-indigo-500"
+                      className="h-3.5 w-3.5 range"
                       checked={showUnverified}
                       onChange={(event) => setShowUnverified(event.target.checked)}
                     />
@@ -523,13 +523,13 @@ export default function AdminPage() {
                   <label className="flex items-center gap-2">
                     <input
                       type="checkbox"
-                      className="h-3.5 w-3.5 accent-indigo-500"
+                      className="h-3.5 w-3.5 range"
                       checked={showExpired}
                       onChange={(event) => setShowExpired(event.target.checked)}
                     />
                     Include expired/closed
                   </label>
-                  <span className="ml-auto text-[11px] text-slate-600">
+                  <span className="ml-auto text-[11px] text-subtle/80">
                     Unverified listings are not visible to students until verified.
                   </span>
                 </div>
@@ -561,7 +561,7 @@ export default function AdminPage() {
                 {sources.map((source) => (
                   <div key={source.source} className="card card-pad">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-white">{source.source}</h3>
+                      <h3 className="text-sm font-semibold text-ink">{source.source}</h3>
                       <DemoBadge
                         variant="slate"
                         label={
@@ -573,7 +573,7 @@ export default function AdminPage() {
                         }
                       />
                     </div>
-                    <div className="mt-2 grid grid-cols-2 gap-1.5 text-xs text-slate-400">
+                    <div className="mt-2 grid grid-cols-2 gap-1.5 text-xs text-muted">
                       <span>Total: <strong className="text-slate-200">{source.total}</strong></span>
                       <span>Verified: <strong className="text-emerald-300">{source.verified}</strong></span>
                       <span>Active: <strong className="text-slate-200">{source.active}</strong></span>
@@ -581,7 +581,7 @@ export default function AdminPage() {
                       <span>Closed: <strong className="text-slate-200">{source.closed}</strong></span>
                       <span>Unverified: <strong className="text-amber-300">{source.unverified}</strong></span>
                     </div>
-                    <p className="mt-2 text-[11px] text-slate-600">
+                    <p className="mt-2 text-[11px] text-subtle/80">
                       Last verified {source.last_verified ? formatDate(source.last_verified) : '—'}
                     </p>
                     <button
@@ -607,8 +607,8 @@ export default function AdminPage() {
               <section className="card card-pad">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-sm font-semibold text-white">Refresh internships</h2>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <h2 className="text-sm font-semibold text-ink">Refresh internships</h2>
+                    <p className="mt-1 text-xs text-muted">
                       {summary.integrations.internship_feed === 'live'
                         ? 'A live feed is configured. Refresh pulls permitted listings and logs the result.'
                         : summary.integrations.internship_feed === 'demo'
@@ -628,7 +628,7 @@ export default function AdminPage() {
               </section>
 
               <section className="card card-pad">
-                <h2 className="mb-3 text-sm font-semibold text-white">Sync & error logs</h2>
+                <h2 className="mb-3 text-sm font-semibold text-ink">Sync & error logs</h2>
                 <div className="table-wrap">
                   <table className="table-base">
                     <thead>
@@ -647,11 +647,11 @@ export default function AdminPage() {
                           <td>{log.source}</td>
                           <td><StatusBadge status={log.status === 'success' ? 'active' : 'missing'} /></td>
                           <td>{log.items}</td>
-                          <td className="max-w-md text-xs text-slate-400">{log.message}</td>
+                          <td className="max-w-md text-xs text-muted">{log.message}</td>
                         </tr>
                       ))}
                       {logs.length === 0 && (
-                        <tr><td colSpan={5} className="text-center text-slate-500">No logs yet.</td></tr>
+                        <tr><td colSpan={5} className="text-center text-subtle">No logs yet.</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -663,7 +663,7 @@ export default function AdminPage() {
           {tab === 'resources' && (
             <>
               <section className="card card-pad">
-                <h2 className="mb-3 text-sm font-semibold text-white">Curate a learning resource</h2>
+                <h2 className="mb-3 text-sm font-semibold text-ink">Curate a learning resource</h2>
                 <form onSubmit={createResource} className="grid gap-3 sm:grid-cols-2">
                   <div className="sm:col-span-2">
                     <label className="label" htmlFor="resource-title">Title</label>
@@ -757,10 +757,10 @@ export default function AdminPage() {
                     />
                   </div>
                   <div className="flex items-center gap-4 sm:col-span-2">
-                    <label className="flex items-center gap-2 text-xs text-slate-400">
+                    <label className="flex items-center gap-2 text-xs text-muted">
                       <input
                         type="checkbox"
-                        className="h-3.5 w-3.5 accent-indigo-500"
+                        className="h-3.5 w-3.5 range"
                         checked={newResource.free}
                         onChange={(event) => setNewResource({ ...newResource, free: event.target.checked })}
                       />
@@ -778,16 +778,16 @@ export default function AdminPage() {
                 <Loading label="Loading resources…" />
               ) : (
                 <section className="card card-pad">
-                  <h2 className="mb-3 text-sm font-semibold text-white">Curated resources ({resources.length})</h2>
+                  <h2 className="mb-3 text-sm font-semibold text-ink">Curated resources ({resources.length})</h2>
                   <div className="space-y-2">
                     {resources.map((resource) => (
                       <div
                         key={resource.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2.5"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-canvas/30 px-3 py-2.5"
                       >
                         <div className="min-w-0">
                           <p className="truncate text-xs font-medium text-slate-200">{resource.title}</p>
-                          <p className="text-[10px] text-slate-500">
+                          <p className="text-[10px] text-subtle">
                             {resource.provider} · {titleCase(resource.type)} · {resource.domain || 'general'} · verified{' '}
                             {formatDate(resource.last_verified)}
                           </p>

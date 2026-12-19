@@ -175,18 +175,18 @@ export default function ResumePage() {
 
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <form onSubmit={analyze} className="card card-pad space-y-4">
-          <div className="flex rounded-lg border border-slate-800 bg-slate-950/60 p-1">
+          <div className="segmented">
             <button
               type="button"
               onClick={() => setMode('upload')}
-              className={`flex-1 rounded-md px-3 py-1.5 text-xs font-semibold transition ${mode === 'upload' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+              className={`segmented-item flex-1 ${mode === 'upload' ? 'segmented-item-active' : ''}`}
             >
               Upload file
             </button>
             <button
               type="button"
               onClick={() => setMode('paste')}
-              className={`flex-1 rounded-md px-3 py-1.5 text-xs font-semibold transition ${mode === 'paste' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+              className={`segmented-item flex-1 ${mode === 'paste' ? 'segmented-item-active' : ''}`}
             >
               Paste text
             </button>
@@ -197,13 +197,13 @@ export default function ResumePage() {
               <label className="label" htmlFor="resume-file">Resume file</label>
               <label
                 htmlFor="resume-file"
-                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-700 bg-slate-950/40 px-4 py-8 text-center transition hover:border-indigo-500/50 hover:bg-slate-900/40"
+                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line-strong bg-canvas/40 px-4 py-8 text-center transition hover:border-accent-500/50 hover:bg-surface/40"
               >
-                <Upload className="h-5 w-5 text-indigo-300" />
+                <Upload className="h-5 w-5 text-accent-300" />
                 <span className="text-sm font-medium text-slate-200">
                   {file ? file.name : 'Choose a PDF, DOCX, TXT, or MD file'}
                 </span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-subtle">
                   {file ? `${(file.size / 1024).toFixed(1)} KB selected` : 'Maximum 5 MB · parsed locally on your backend'}
                 </span>
                 <input
@@ -235,7 +235,7 @@ export default function ResumePage() {
                 value={text}
                 onChange={(event) => setText(event.target.value)}
               />
-              <p className="mt-1 text-[11px] text-slate-500">{text.trim().split(/\s+/).filter(Boolean).length} words</p>
+              <p className="mt-1 text-[11px] text-subtle">{text.trim().split(/\s+/).filter(Boolean).length} words</p>
             </div>
           )}
 
@@ -273,17 +273,17 @@ export default function ResumePage() {
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanSearch className="h-4 w-4" />}
               Analyze resume
             </button>
-            <span className="text-[11px] text-slate-500">Analysis is saved to your account.</span>
+            <span className="text-[11px] text-subtle">Analysis is saved to your account.</span>
           </div>
         </form>
 
         <aside className="space-y-4">
           <section className="card card-pad">
             <div className="mb-2 flex items-center gap-2">
-              <FileText className="h-4 w-4 text-indigo-300" />
-              <h2 className="text-sm font-semibold text-white">What is checked</h2>
+              <FileText className="h-4 w-4 text-accent-300" />
+              <h2 className="text-sm font-semibold text-ink">What is checked</h2>
             </div>
-            <ul className="space-y-2 text-xs leading-relaxed text-slate-400">
+            <ul className="space-y-2 text-xs leading-relaxed text-muted">
               <li>• <span className="text-slate-200">Keywords</span> compared with the target role and optional job description.</li>
               <li>• <span className="text-slate-200">Structure</span>: contact details, experience, education, skills, projects, summary, bullets.</li>
               <li>• <span className="text-slate-200">Readability</span> using a Flesch-style estimate and sentence length.</li>
@@ -294,9 +294,9 @@ export default function ResumePage() {
           <section className="card card-pad">
             <div className="flex items-center gap-2">
               <DemoBadge />
-              <h2 className="text-sm font-semibold text-white">Privacy & honest use</h2>
+              <h2 className="text-sm font-semibold text-ink">Privacy & honest use</h2>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-2 text-[11px] leading-relaxed text-subtle">
               Uploaded files are read for analysis and not stored as files. The report is private to your account and can
               be deleted. Do not add skills or outcomes you cannot evidence — you may be asked about them in interviews.
             </p>
@@ -310,11 +310,11 @@ export default function ResumePage() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-bold text-white">Resume report</h2>
+                  <h2 className="text-lg font-bold text-ink">Resume report</h2>
                   <DemoBadge variant="slate" label="Heuristic" />
                   {result.filename && <span className="badge badge-slate">{result.filename}</span>}
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-muted">
                   Target: {analysis.target_role || 'not specified'} · {formatDateTime(result.created_at)}
                   {analysis.keywords.job_description_used && ' · job description included'}
                 </p>
@@ -333,11 +333,11 @@ export default function ResumePage() {
             <div className="mt-5 grid gap-5 lg:grid-cols-[auto_1fr]">
               <div className="flex flex-col items-center gap-2">
                 <ScoreRing value={scores.overall} label="overall" size={132} />
-                <span className="text-[10px] text-slate-500">estimate, not a hiring score</span>
+                <span className="text-[10px] text-subtle">estimate, not a hiring score</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
-                  ['Keyword coverage', scores.keywords, 'bg-indigo-400'],
+                  ['Keyword coverage', scores.keywords, 'bg-accent-400'],
                   ['Structure', scores.structure, 'bg-cyan-400'],
                   ['Readability', scores.readability, 'bg-emerald-400'],
                   ['Impact signals', scores.impact, 'bg-amber-400'],
@@ -345,7 +345,7 @@ export default function ResumePage() {
                   <div key={label}>
                     <div className="mb-1 flex items-center justify-between text-xs">
                       <span className="font-medium text-slate-300">{label}</span>
-                      <span className="text-slate-500">{score}/100</span>
+                      <span className="text-subtle">{score}/100</span>
                     </div>
                     <ProgressBar value={score} barClassName={color} />
                   </div>
@@ -354,31 +354,31 @@ export default function ResumePage() {
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">Words</p>
-                <p className="mt-1 text-lg font-bold text-white">{analysis.stats.words}</p>
+              <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-subtle">Words</p>
+                <p className="mt-1 text-lg font-bold text-ink">{analysis.stats.words}</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">Bullets</p>
-                <p className="mt-1 text-lg font-bold text-white">{analysis.stats.bullets}</p>
+              <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-subtle">Bullets</p>
+                <p className="mt-1 text-lg font-bold text-ink">{analysis.stats.bullets}</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">Flesch ease</p>
-                <p className="mt-1 text-lg font-bold text-white">{analysis.readability.flesch_ease}</p>
-                <p className="text-[10px] text-slate-500">{analysis.readability.label}</p>
+              <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-subtle">Flesch ease</p>
+                <p className="mt-1 text-lg font-bold text-ink">{analysis.readability.flesch_ease}</p>
+                <p className="text-[10px] text-subtle">{analysis.readability.label}</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-500">Avg sentence</p>
-                <p className="mt-1 text-lg font-bold text-white">{analysis.readability.avg_sentence_words}</p>
-                <p className="text-[10px] text-slate-500">words</p>
+              <div className="rounded-xl border border-line bg-canvas/30 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-subtle">Avg sentence</p>
+                <p className="mt-1 text-lg font-bold text-ink">{analysis.readability.avg_sentence_words}</p>
+                <p className="text-[10px] text-subtle">words</p>
               </div>
             </div>
           </section>
 
           <div className="grid gap-4 xl:grid-cols-2">
             <section className="card card-pad">
-              <h2 className="text-sm font-semibold text-white">Keyword coverage</h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <h2 className="text-sm font-semibold text-ink">Keyword coverage</h2>
+              <p className="mt-0.5 text-xs text-subtle">
                 Matched {analysis.keywords.matched.length} of {analysis.keywords.target.length} target keywords.
               </p>
               <p className="label mt-3">Matched</p>
@@ -390,7 +390,7 @@ export default function ResumePage() {
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-500">None found.</span>
+                  <span className="text-xs text-subtle">None found.</span>
                 )}
               </div>
               <p className="label mt-3">Not found</p>
@@ -412,7 +412,7 @@ export default function ResumePage() {
             </section>
 
             <section className="card card-pad">
-              <h2 className="text-sm font-semibold text-white">Structure & readability</h2>
+              <h2 className="text-sm font-semibold text-ink">Structure & readability</h2>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {['Experience', 'Education', 'Skills', 'Projects', 'Summary'].map((section) => {
                   const found = analysis.sections.found.includes(section);
@@ -420,7 +420,7 @@ export default function ResumePage() {
                     <div
                       key={section}
                       className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs ${
-                        found ? 'border-emerald-500/20 bg-emerald-500/5 text-emerald-200' : 'border-slate-800 bg-slate-950/30 text-slate-500'
+                        found ? 'border-emerald-500/20 bg-emerald-500/5 text-emerald-200' : 'border-line bg-canvas/30 text-subtle'
                       }`}
                     >
                       <span>{section}</span>
@@ -439,13 +439,13 @@ export default function ResumePage() {
                   {analysis.sections.contact_found ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
                 </div>
               </div>
-              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+              <div className="mt-4 rounded-xl border border-line bg-canvas/30 p-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-slate-300">Reading ease</span>
-                  <span className="text-slate-500">{analysis.readability.grade_level}</span>
+                  <span className="text-subtle">{analysis.readability.grade_level}</span>
                 </div>
                 <ProgressBar value={analysis.readability.flesch_ease} className="mt-2" barClassName="bg-emerald-400" />
-                <p className="mt-2 text-[11px] text-slate-500">
+                <p className="mt-2 text-[11px] text-subtle">
                   Average sentence: {analysis.readability.avg_sentence_words} words. Aim for clear, specific bullets over
                   long paragraphs.
                 </p>
@@ -455,7 +455,7 @@ export default function ResumePage() {
 
           <div className="grid gap-4 xl:grid-cols-2">
             <section className="card card-pad">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <AlertTriangle className="h-4 w-4 text-amber-300" /> Warnings
               </h2>
               {analysis.warnings.length ? (
@@ -467,16 +467,16 @@ export default function ResumePage() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 text-xs text-slate-500">No parsing or structural warnings.</p>
+                <p className="mt-2 text-xs text-subtle">No parsing or structural warnings.</p>
               )}
             </section>
 
             <section className="card card-pad">
-              <h2 className="text-sm font-semibold text-white">Truthful edit suggestions</h2>
+              <h2 className="text-sm font-semibold text-ink">Truthful edit suggestions</h2>
               <ol className="mt-3 space-y-2.5">
                 {analysis.suggestions.map((suggestion, index) => (
                   <li key={suggestion} className="flex gap-2.5 text-xs leading-relaxed text-slate-300">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-[10px] font-bold text-indigo-200">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/15 text-[10px] font-bold text-accent-200">
                       {index + 1}
                     </span>
                     {suggestion}
@@ -491,8 +491,8 @@ export default function ResumePage() {
 
       <section className="card card-pad">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-white">Previous analyses</h2>
-          {historyLoading && <Loader2 className="h-4 w-4 animate-spin text-slate-500" />}
+          <h2 className="text-sm font-semibold text-ink">Previous analyses</h2>
+          {historyLoading && <Loader2 className="h-4 w-4 animate-spin text-subtle" />}
         </div>
         {!historyLoading && history.length === 0 ? (
           <EmptyState
@@ -501,15 +501,15 @@ export default function ResumePage() {
             description="Run your first analysis to see scores, warnings, and suggestions saved to your account."
           />
         ) : (
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-line">
             {history.map((item) => (
               <div key={item.id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-slate-200">
                     {item.filename || 'Pasted resume'}
-                    <span className="ml-2 text-xs font-normal text-slate-500">{item.target_role}</span>
+                    <span className="ml-2 text-xs font-normal text-subtle">{item.target_role}</span>
                   </p>
-                  <p className="text-[11px] text-slate-600">{formatDateTime(item.created_at)}</p>
+                  <p className="text-[11px] text-subtle/80">{formatDateTime(item.created_at)}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="badge badge-indigo">Overall {item.scores?.overall ?? '—'}</span>

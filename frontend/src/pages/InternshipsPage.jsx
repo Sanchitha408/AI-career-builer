@@ -70,8 +70,8 @@ function ApplicationCard({ app, onUpdate, onDelete, deleting }) {
             {internship.demo && <DemoBadge label="Demo" />}
             {overdue && <span className="badge badge-rose">Reminder overdue</span>}
           </div>
-          <h2 className="truncate text-sm font-semibold text-white">{internship.title}</h2>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <h2 className="truncate text-sm font-semibold text-ink">{internship.title}</h2>
+          <p className="mt-0.5 text-xs text-muted">
             {internship.company} · {internship.remote ? 'Remote' : internship.location}
           </p>
         </div>
@@ -90,7 +90,7 @@ function ApplicationCard({ app, onUpdate, onDelete, deleting }) {
             type="button"
             onClick={() => onDelete(app.id)}
             disabled={deleting === app.id}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-500/10 hover:text-rose-300"
+            className="rounded-lg p-1.5 text-subtle hover:bg-rose-500/10 hover:text-rose-300"
             aria-label="Remove application"
           >
             {deleting === app.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
@@ -139,7 +139,7 @@ function ApplicationCard({ app, onUpdate, onDelete, deleting }) {
         />
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[10px] text-slate-600">
+        <p className="text-[10px] text-subtle/80">
           Deadline: {internship.deadline ? formatDate(internship.deadline) : 'not listed'} ·{' '}
           {internship.deadline ? daysLabel(internship.days_left) : 'confirm with employer'}
         </p>
@@ -283,32 +283,32 @@ export default function InternshipsPage() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="card p-4">
-          <p className="text-xs text-slate-400">Active listings shown</p>
-          <p className="mt-1 text-2xl font-bold text-white">{activeItems.length}</p>
+          <p className="text-xs text-muted">Active listings shown</p>
+          <p className="mt-1 text-2xl font-bold text-ink">{activeItems.length}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs text-slate-400">Strong matches (≥50%)</p>
+          <p className="text-xs text-muted">Strong matches (≥50%)</p>
           <p className="mt-1 text-2xl font-bold text-emerald-300">{matched}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs text-slate-400">Tracked applications</p>
-          <p className="mt-1 text-2xl font-bold text-indigo-300">{totalApps}</p>
+          <p className="text-xs text-muted">Tracked applications</p>
+          <p className="mt-1 text-2xl font-bold text-accent-300">{totalApps}</p>
         </div>
       </div>
 
       <div className="flex items-center gap-2">
-        <div className="flex rounded-lg border border-slate-800 bg-slate-950/60 p-1">
+        <div className="segmented">
           <button
             type="button"
             onClick={() => setTab('openings')}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === 'openings' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+            className={`segmented-item ${tab === 'openings' ? 'segmented-item-active' : ''}`}
           >
             Openings
           </button>
           <button
             type="button"
             onClick={() => setTab('tracker')}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === 'tracker' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+            className={`segmented-item ${tab === 'tracker' ? 'segmented-item-active' : ''}`}
           >
             Application tracker {totalApps ? `(${totalApps})` : ''}
           </button>
@@ -320,7 +320,7 @@ export default function InternshipsPage() {
           <section className="card card-pad space-y-3">
             <div className="flex flex-col gap-3 lg:flex-row">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
                 <input
                   className="input pl-9"
                   placeholder="Search title, company, or skill…"
@@ -336,17 +336,17 @@ export default function InternshipsPage() {
               </select>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-400">
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
                 <input
                   type="checkbox"
-                  className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 accent-indigo-500"
+                  className="h-3.5 w-3.5 rounded border-slate-600 bg-surface range"
                   checked={includeInactive}
                   onChange={(event) => setIncludeInactive(event.target.checked)}
                 />
                 Include expired and closed listings (history)
               </label>
               {sources.length > 0 && (
-                <span className="text-[11px] text-slate-600">Sources: {sources.join(' · ')}</span>
+                <span className="text-[11px] text-subtle/80">Sources: {sources.join(' · ')}</span>
               )}
             </div>
           </section>
@@ -374,25 +374,25 @@ export default function InternshipsPage() {
                     </div>
                     <div className="mt-2 flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="text-base font-semibold text-white">{item.title}</h2>
-                        <p className="text-xs text-slate-400">{item.company}</p>
+                        <h2 className="text-base font-semibold text-ink">{item.title}</h2>
+                        <p className="text-xs text-muted">{item.company}</p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className={`text-xl font-bold ${item.match_percent >= 60 ? 'text-emerald-300' : item.match_percent >= 35 ? 'text-amber-300' : 'text-slate-400'}`}>
+                        <p className={`text-xl font-bold ${item.match_percent >= 60 ? 'text-emerald-300' : item.match_percent >= 35 ? 'text-amber-300' : 'text-muted'}`}>
                           {item.match_percent}%
                         </p>
-                        <p className="text-[10px] text-slate-500">skill match</p>
+                        <p className="text-[10px] text-subtle">skill match</p>
                       </div>
                     </div>
 
-                    <p className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                    <p className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-subtle">
                       <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> {item.remote ? 'Remote' : item.location || 'Location not listed'}</span>
                       <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {daysLabel(item.days_left)}</span>
                     </p>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-400">{item.description}</p>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">{item.description}</p>
 
                     <div className="mt-3">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Skills</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-subtle">Skills</p>
                       <div className="mt-1 flex flex-wrap gap-1">
                         {item.matched_skills.map((skill) => (
                           <span key={skill} className="chip border-emerald-500/30 text-[10px] text-emerald-200">{skill}</span>
@@ -403,7 +403,7 @@ export default function InternshipsPage() {
                       </div>
                     </div>
 
-                    <p className="mt-2 text-[10px] text-slate-600">
+                    <p className="mt-2 text-[10px] text-subtle/80">
                       Source: {item.source} · last verified {formatDate(item.last_verified)} · deadline{' '}
                       {item.deadline ? formatDate(item.deadline) : 'not published'}
                     </p>
@@ -418,7 +418,7 @@ export default function InternshipsPage() {
                       </div>
                     )}
 
-                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-3">
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
                       <a
                         href={item.url}
                         target="_blank"
@@ -466,7 +466,7 @@ export default function InternshipsPage() {
                 </span>
               ))}
             </div>
-            <p className="mt-2 text-[11px] text-slate-500">
+            <p className="mt-2 text-[11px] text-subtle">
               Reminders are stored with each application. Enable your own calendar alerts for critical deadlines.
             </p>
           </section>

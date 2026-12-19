@@ -39,11 +39,11 @@ import {
 } from '../components/ui.jsx';
 
 const TOOLTIP_STYLE = {
-  backgroundColor: '#0f172a',
-  border: '1px solid #334155',
+  backgroundColor: 'rgb(var(--surface))',
+  border: '1px solid rgb(var(--line-strong))',
   borderRadius: 10,
   fontSize: 12,
-  color: '#e2e8f0',
+  color: 'rgb(var(--ink))',
 };
 
 export default function SimulatorPage() {
@@ -174,7 +174,7 @@ export default function SimulatorPage() {
               ))}
             </select>
             {selectedRole && (
-              <p className="mt-1.5 text-xs text-slate-500">
+              <p className="mt-1.5 text-xs text-subtle">
                 {selectedRole.summary}{' '}
                 <Link to={`/app/explorer?role=${selectedRole.slug}`} className="link">Full profile</Link>
               </p>
@@ -182,7 +182,7 @@ export default function SimulatorPage() {
           </div>
           <div>
             <label className="label" htmlFor="weekly-hours">
-              Weekly study hours <span className="ml-1 normal-case text-slate-500">({hours}h)</span>
+              Weekly study hours <span className="ml-1 normal-case text-subtle">({hours}h)</span>
             </label>
             <input
               id="weekly-hours"
@@ -192,28 +192,28 @@ export default function SimulatorPage() {
               step="1"
               value={hours}
               onChange={(event) => setHours(Number(event.target.value))}
-              className="mt-2 w-full accent-indigo-500"
+              className="mt-2 w-full range"
             />
-            <div className="mt-1 flex justify-between text-[10px] text-slate-600">
+            <div className="mt-1 flex justify-between text-[10px] text-subtle/80">
               <span>1 hr</span>
               <span>20 hrs</span>
               <span>40 hrs</span>
             </div>
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-3">
-          <div className="flex rounded-lg border border-slate-800 bg-slate-950/60 p-1">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+          <div className="segmented">
             <button
               type="button"
               onClick={() => switchTab('simulate')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === 'simulate' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+              className={`segmented-item ${tab === 'simulate' ? 'segmented-item-active' : ''}`}
             >
               Path simulator
             </button>
             <button
               type="button"
               onClick={() => switchTab('gap')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === 'gap' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+              className={`segmented-item ${tab === 'gap' ? 'segmented-item-active' : ''}`}
             >
               Skill gap analyzer
             </button>
@@ -229,7 +229,7 @@ export default function SimulatorPage() {
               Refresh gap
             </button>
           )}
-          <span className="ml-auto text-[10px] text-slate-600">All durations are indicative estimates.</span>
+          <span className="ml-auto text-[10px] text-subtle/80">All durations are indicative estimates.</span>
         </div>
         {error && <Alert type="error" className="mt-3">{error}</Alert>}
       </section>
@@ -239,33 +239,33 @@ export default function SimulatorPage() {
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="card p-4">
-                <p className="text-xs text-slate-400">Skill coverage</p>
-                <p className="mt-1 text-2xl font-bold text-white">{sim.skill_coverage_percent}%</p>
+                <p className="text-xs text-muted">Skill coverage</p>
+                <p className="mt-1 text-2xl font-bold text-ink">{sim.skill_coverage_percent}%</p>
                 <ProgressBar value={sim.skill_coverage_percent} className="mt-2" />
               </div>
               <div className="card p-4">
-                <p className="text-xs text-slate-400">Missing skills</p>
+                <p className="text-xs text-muted">Missing skills</p>
                 <p className="mt-1 text-2xl font-bold text-amber-300">{sim.missing_skills.length}</p>
-                <p className="mt-1 truncate text-[11px] text-slate-500">{sim.missing_skills.slice(0, 3).join(', ') || 'None'}</p>
+                <p className="mt-1 truncate text-[11px] text-subtle">{sim.missing_skills.slice(0, 3).join(', ') || 'None'}</p>
               </div>
               <div className="card p-4">
-                <p className="text-xs text-slate-400">At {sim.weekly_hours} hrs/week</p>
-                <p className="mt-1 text-2xl font-bold text-white">~{sim.routes.find((r) => r.recommended)?.estimated_weeks} wks</p>
-                <p className="mt-1 text-[11px] text-slate-500">recommended balanced route</p>
+                <p className="text-xs text-muted">At {sim.weekly_hours} hrs/week</p>
+                <p className="mt-1 text-2xl font-bold text-ink">~{sim.routes.find((r) => r.recommended)?.estimated_weeks} wks</p>
+                <p className="mt-1 text-[11px] text-subtle">recommended balanced route</p>
               </div>
             </div>
 
             <section className="card card-pad">
               <div className="mb-2 flex items-center justify-between">
                 <p className="section-title">Estimated weeks per route</p>
-                <span className="text-[10px] text-slate-500">indicative</span>
+                <span className="text-[10px] text-subtle">indicative</span>
               </div>
               <div className="h-[180px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={routeChartData} barSize={44} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#64748b', fontSize: 10 }} axisLine={false} tickLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fill: 'rgb(var(--muted))', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: 'rgb(var(--subtle))', fontSize: 10 }} axisLine={false} tickLine={false} />
                     <Tooltip
                       contentStyle={TOOLTIP_STYLE}
                       cursor={{ fill: 'rgba(99,102,241,0.08)' }}
@@ -273,7 +273,7 @@ export default function SimulatorPage() {
                     />
                     <Bar dataKey="weeks" radius={[6, 6, 0, 0]}>
                       {routeChartData.map((entry) => (
-                        <Cell key={entry.name} fill={entry.recommended ? '#6366f1' : '#475569'} />
+                        <Cell key={entry.name} fill={entry.recommended ? 'rgb(var(--accent-500))' : 'rgb(71 85 105)'} />
                       ))}
                     </Bar>
                   </BarChart>
@@ -285,24 +285,24 @@ export default function SimulatorPage() {
               {sim.routes.map((route) => (
                 <section
                   key={route.key}
-                  className={`card card-pad ${route.recommended ? 'ring-1 ring-indigo-500/40' : ''}`}
+                  className={`card card-pad ${route.recommended ? 'ring-1 ring-accent-500/40' : ''}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-semibold text-white">{route.title}</h2>
+                    <h2 className="text-base font-semibold text-ink">{route.title}</h2>
                     {route.recommended && <span className="badge badge-indigo">Recommended</span>}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{route.description}</p>
-                  <div className="mt-3 flex items-center gap-3 text-xs text-slate-400">
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{route.description}</p>
+                  <div className="mt-3 flex items-center gap-3 text-xs text-muted">
                     <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> ~{route.estimated_weeks} weeks</span>
                     <span>~{route.estimated_hours} hrs</span>
                   </div>
                   <div className="mt-4 space-y-2">
                     {route.milestones.map((milestone) => (
                       <div key={milestone.title} className="flex items-start gap-2">
-                        <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${milestone.status === 'done' ? 'bg-emerald-400' : 'bg-indigo-400'}`} />
+                        <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${milestone.status === 'done' ? 'bg-emerald-400' : 'bg-accent-400'}`} />
                         <div>
                           <p className="text-xs font-medium text-slate-200">{milestone.title}</p>
-                          <p className="text-[11px] text-slate-500">{milestone.detail}</p>
+                          <p className="text-[11px] text-subtle">{milestone.detail}</p>
                         </div>
                       </div>
                     ))}
@@ -314,7 +314,7 @@ export default function SimulatorPage() {
             <div className="grid gap-4 lg:grid-cols-2">
               <section className="card card-pad">
                 <p className="label">Prerequisites</p>
-                <ul className="space-y-1.5 text-xs text-slate-400">
+                <ul className="space-y-1.5 text-xs text-muted">
                   {sim.prerequisites.map((item) => <li key={item}>• {item}</li>)}
                 </ul>
                 <p className="label mt-4">Missing skills</p>
@@ -363,40 +363,40 @@ export default function SimulatorPage() {
             <div className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-4">
                 <div className="card p-4">
-                  <p className="text-xs text-slate-400">Coverage</p>
-                  <p className="mt-1 text-2xl font-bold text-indigo-300">{gap.coverage_percent}%</p>
+                  <p className="text-xs text-muted">Coverage</p>
+                  <p className="mt-1 text-2xl font-bold text-accent-300">{gap.coverage_percent}%</p>
                   <ProgressBar value={gap.coverage_percent} className="mt-2" />
                 </div>
                 <div className="card p-4">
-                  <p className="text-xs text-slate-400">Existing</p>
+                  <p className="text-xs text-muted">Existing</p>
                   <p className="mt-1 text-2xl font-bold text-emerald-300">{gap.counts.existing}</p>
-                  <p className="mt-1 text-[11px] text-slate-500">skills at level 3</p>
+                  <p className="mt-1 text-[11px] text-subtle">skills at level 3</p>
                 </div>
                 <div className="card p-4">
-                  <p className="text-xs text-slate-400">Partial</p>
+                  <p className="text-xs text-muted">Partial</p>
                   <p className="mt-1 text-2xl font-bold text-amber-300">{gap.counts.partial}</p>
-                  <p className="mt-1 text-[11px] text-slate-500">skills at level 1–2</p>
+                  <p className="mt-1 text-[11px] text-subtle">skills at level 1–2</p>
                 </div>
                 <div className="card p-4">
-                  <p className="text-xs text-slate-400">Missing</p>
+                  <p className="text-xs text-muted">Missing</p>
                   <p className="mt-1 text-2xl font-bold text-rose-300">{gap.counts.missing}</p>
-                  <p className="mt-1 text-[11px] text-slate-500">no level recorded</p>
+                  <p className="mt-1 text-[11px] text-subtle">no level recorded</p>
                 </div>
               </div>
 
               <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
                 <section className="card card-pad">
                   <div className="mb-2 flex items-center gap-2">
-                    <Target className="h-4 w-4 text-indigo-300" />
+                    <Target className="h-4 w-4 text-accent-300" />
                     <p className="section-title">Skill levels vs {gap.target_title}</p>
                   </div>
                   <div className="h-[300px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <RadarChart data={radarData} outerRadius="72%">
-                        <PolarGrid stroke="#1e293b" />
-                        <PolarAngleAxis dataKey="skill" tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                        <PolarRadiusAxis domain={[0, 3]} tick={{ fill: '#475569', fontSize: 9 }} tickCount={4} />
-                        <Radar name="Your level" dataKey="level" stroke="#818cf8" fill="#6366f1" fillOpacity={0.35} />
+                        <PolarGrid stroke="rgb(var(--line))" />
+                        <PolarAngleAxis dataKey="skill" tick={{ fill: 'rgb(var(--muted))', fontSize: 10 }} />
+                        <PolarRadiusAxis domain={[0, 3]} tick={{ fill: 'rgb(71 85 105)', fontSize: 9 }} tickCount={4} />
+                        <Radar name="Your level" dataKey="level" stroke="rgb(var(--accent-400))" fill="rgb(var(--accent-500))" fillOpacity={0.35} />
                         <Tooltip contentStyle={TOOLTIP_STYLE} />
                       </RadarChart>
                     </ResponsiveContainer>
@@ -408,15 +408,15 @@ export default function SimulatorPage() {
                   <p className="section-title mb-3">Priority skills</p>
                   <div className="space-y-2">
                     {gap.items.slice(0, 8).map((item) => (
-                      <div key={item.name} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                      <div key={item.name} className="rounded-xl border border-line bg-canvas/30 p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-slate-100">{item.name}</span>
+                            <span className="text-sm font-medium text-ink">{item.name}</span>
                             <StatusBadge status={item.priority} />
                           </div>
                           <div className="flex items-center gap-2">
                             <StatusBadge status={item.status} />
-                            <span className="text-[11px] text-slate-500">~{item.estimated_hours_remaining} hrs</span>
+                            <span className="text-[11px] text-subtle">~{item.estimated_hours_remaining} hrs</span>
                           </div>
                         </div>
                         <div className="mt-2">
@@ -435,7 +435,7 @@ export default function SimulatorPage() {
                           </div>
                         )}
                         {item.project_ideas?.length > 0 && (
-                          <p className="mt-1 text-[11px] text-slate-500">
+                          <p className="mt-1 text-[11px] text-subtle">
                             Project idea: {item.project_ideas.map((project) => project.title).join(' · ')}
                           </p>
                         )}
@@ -474,7 +474,7 @@ export default function SimulatorPage() {
                                   {item.resources[0].provider || 'Resource'}
                                 </a>
                               ) : (
-                                <span className="text-slate-600">—</span>
+                                <span className="text-subtle/80">—</span>
                               )}
                             </td>
                           </tr>

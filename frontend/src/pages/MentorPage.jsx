@@ -185,16 +185,16 @@ export default function MentorPage() {
                     onClick={() => setSelectedId(project.id)}
                     className={`card p-4 text-left transition ${
                       selectedId === project.id
-                        ? 'border-indigo-500/50 bg-slate-900 ring-1 ring-indigo-500/20'
-                        : 'hover:border-slate-700'
+                        ? 'border-accent-500/50 bg-surface ring-1 ring-accent-500/20'
+                        : 'hover:border-line-strong'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="badge badge-indigo">{project.level}</span>
-                      <Layers className="h-3.5 w-3.5 text-slate-600" />
+                      <Layers className="h-3.5 w-3.5 text-subtle/80" />
                     </div>
-                    <h2 className="mt-2 text-sm font-semibold text-slate-100">{project.title}</h2>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">{project.description}</p>
+                    <h2 className="mt-2 text-sm font-semibold text-ink">{project.title}</h2>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-subtle">{project.description}</p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {project.stack.slice(0, 3).map((tech) => (
                         <span key={tech} className="chip text-[10px]">{tech}</span>
@@ -208,8 +208,8 @@ export default function MentorPage() {
                 <section className="card card-pad">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-bold text-white">{selected.title}</h2>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">{selected.description}</p>
+                      <h2 className="text-lg font-bold text-ink">{selected.title}</h2>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{selected.description}</p>
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {selected.stack.map((tech) => (
@@ -242,13 +242,13 @@ export default function MentorPage() {
                       onClick={() => setExpandedSteps((value) => !value)}
                     >
                       <p className="label mb-0">Step-by-step build plan</p>
-                      {expandedSteps ? <ChevronUp className="h-4 w-4 text-slate-500" /> : <ChevronDown className="h-4 w-4 text-slate-500" />}
+                      {expandedSteps ? <ChevronUp className="h-4 w-4 text-subtle" /> : <ChevronDown className="h-4 w-4 text-subtle" />}
                     </button>
                     {expandedSteps && (
                       <ol className="mt-2 space-y-2">
                         {selected.steps.map((step, index) => (
-                          <li key={step} className="flex gap-2.5 rounded-lg border border-slate-800 bg-slate-950/30 px-3 py-2 text-xs text-slate-300">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-[10px] font-bold text-indigo-200">
+                          <li key={step} className="flex gap-2.5 rounded-lg border border-line bg-canvas/30 px-3 py-2 text-xs text-slate-300">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/15 text-[10px] font-bold text-accent-200">
                               {index + 1}
                             </span>
                             {step}
@@ -268,10 +268,10 @@ export default function MentorPage() {
                             href={resource.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/30 px-3 py-2 text-xs text-slate-300 hover:border-indigo-500/40"
+                            className="flex items-center justify-between gap-2 rounded-lg border border-line bg-canvas/30 px-3 py-2 text-xs text-slate-300 hover:border-accent-500/40"
                           >
                             <span className="truncate">{resource.title}</span>
-                            <ExternalLink className="h-3 w-3 shrink-0 text-slate-500" />
+                            <ExternalLink className="h-3 w-3 shrink-0 text-subtle" />
                           </a>
                         ))}
                       </div>
@@ -316,9 +316,9 @@ export default function MentorPage() {
           <section className="card card-pad">
             <div className="mb-2 flex items-center gap-2">
               <Bug className="h-4 w-4 text-amber-300" />
-              <h2 className="text-sm font-semibold text-white">Debugging prompts</h2>
+              <h2 className="text-sm font-semibold text-ink">Debugging prompts</h2>
             </div>
-            <ul className="space-y-1.5 text-[11px] leading-relaxed text-slate-500">
+            <ul className="space-y-1.5 text-[11px] leading-relaxed text-subtle">
               <li>• “I get this error when calling my API — what should I check first?”</li>
               <li>• “My state resets on refresh. How should I persist it?”</li>
               <li>• “My query is slow on 100k rows. How do I diagnose it?”</li>

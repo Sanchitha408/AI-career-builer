@@ -138,35 +138,35 @@ export default function CopilotPage() {
           <aside className="space-y-4">
             <section className="card card-pad">
               <div className="mb-3 flex items-center gap-2">
-                <Target className="h-4 w-4 text-indigo-300" />
-                <h2 className="text-sm font-semibold text-white">Your context</h2>
+                <Target className="h-4 w-4 text-accent-300" />
+                <h2 className="text-sm font-semibold text-ink">Your context</h2>
               </div>
               <dl className="space-y-3 text-xs">
                 <div>
-                  <dt className="text-slate-500">Target role</dt>
+                  <dt className="text-subtle">Target role</dt>
                   <dd className="mt-0.5 font-medium text-slate-200">
                     {user?.target_role ? titleCase(user.target_role) : 'Not set'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Skills recorded</dt>
+                  <dt className="text-subtle">Skills recorded</dt>
                   <dd className="mt-0.5 text-slate-200">{skills.length ? `${skills.length} skills` : 'None yet'}</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Weekly study hours</dt>
+                  <dt className="text-subtle">Weekly study hours</dt>
                   <dd className="mt-1 flex items-center gap-1.5 text-slate-200">
-                    <Clock className="h-3.5 w-3.5 text-slate-500" /> {profile?.weekly_hours || 8} hrs
+                    <Clock className="h-3.5 w-3.5 text-subtle" /> {profile?.weekly_hours || 8} hrs
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Interests</dt>
+                  <dt className="text-subtle">Interests</dt>
                   <dd className="mt-1 flex flex-wrap gap-1">
                     {interests.length ? (
                       interests.map((interest) => (
                         <span key={interest} className="chip text-[10px] capitalize">{interest}</span>
                       ))
                     ) : (
-                      <span className="text-slate-500">Not set</span>
+                      <span className="text-subtle">Not set</span>
                     )}
                   </dd>
                 </div>
@@ -178,14 +178,14 @@ export default function CopilotPage() {
 
             <section className="card card-pad">
               <div className="mb-2 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-indigo-300" />
-                <h2 className="text-sm font-semibold text-white">Good questions</h2>
+                <Sparkles className="h-4 w-4 text-accent-300" />
+                <h2 className="text-sm font-semibold text-ink">Good questions</h2>
               </div>
-              <ul className="space-y-2 text-xs leading-relaxed text-slate-400">
-                <li className="flex gap-2"><Bot className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" /> “Compare data analyst and product analyst for my background.”</li>
-                <li className="flex gap-2"><Route className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" /> “Here is my weekly schedule — help me plan the next two weeks.”</li>
-                <li className="flex gap-2"><FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" /> “What should I change before applying to this role?”</li>
-                <li className="flex gap-2"><Briefcase className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" /> “How do I explain a gap or a career switch?”</li>
+              <ul className="space-y-2 text-xs leading-relaxed text-muted">
+                <li className="flex gap-2"><Bot className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" /> “Compare data analyst and product analyst for my background.”</li>
+                <li className="flex gap-2"><Route className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" /> “Here is my weekly schedule — help me plan the next two weeks.”</li>
+                <li className="flex gap-2"><FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" /> “What should I change before applying to this role?”</li>
+                <li className="flex gap-2"><Briefcase className="mt-0.5 h-3.5 w-3.5 shrink-0 text-subtle" /> “How do I explain a gap or a career switch?”</li>
               </ul>
               <InfoNote className="mt-3">
                 The copilot does not see files you have not shared and never invents experience for you.
@@ -197,7 +197,7 @@ export default function CopilotPage() {
                 <DemoBadge />
                 <span className="text-xs font-semibold text-slate-200">Context sources</span>
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-2 text-[11px] leading-relaxed text-subtle">
                 Name, target role, starting point, saved skills, interests, and weekly hours. Conversation history is
                 stored per account and can be cleared here or by downloading your data from the profile page.
               </p>

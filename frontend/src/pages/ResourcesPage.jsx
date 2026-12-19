@@ -63,14 +63,14 @@ function ResourceCard({ resource, onToggleSave, onUpdate }) {
   return (
     <article className="card flex flex-col p-4">
       <div className="flex items-start justify-between gap-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500/10 ring-1 ring-inset ring-indigo-500/20">
-          <Icon className="h-4 w-4 text-indigo-300" />
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-500/10 ring-1 ring-inset ring-accent-500/20">
+          <Icon className="h-4 w-4 text-accent-300" />
         </span>
         <button
           type="button"
           onClick={() => onToggleSave(resource)}
           className={`rounded-lg p-1.5 transition ${
-            resource.saved ? 'text-indigo-300 hover:bg-indigo-500/10' : 'text-slate-500 hover:bg-slate-800 hover:text-slate-300'
+            resource.saved ? 'text-accent-300 hover:bg-accent-500/10' : 'text-subtle hover:bg-surface-2 hover:text-slate-300'
           }`}
           aria-label={resource.saved ? 'Remove saved resource' : 'Save resource'}
           title={resource.saved ? 'Remove from saved' : 'Save resource'}
@@ -88,11 +88,11 @@ function ResourceCard({ resource, onToggleSave, onUpdate }) {
         {resource.demo && <DemoBadge label="Demo" />}
       </div>
 
-      <h2 className="mt-2 text-sm font-semibold leading-snug text-slate-100">{resource.title}</h2>
-      <p className="mt-0.5 text-[11px] text-slate-500">
+      <h2 className="mt-2 text-sm font-semibold leading-snug text-ink">{resource.title}</h2>
+      <p className="mt-0.5 text-[11px] text-subtle">
         {resource.provider} · verified {resource.last_verified || '—'}
       </p>
-      <p className="mt-2 line-clamp-3 flex-1 text-xs leading-relaxed text-slate-400">{resource.description}</p>
+      <p className="mt-2 line-clamp-3 flex-1 text-xs leading-relaxed text-muted">{resource.description}</p>
 
       <div className="mt-2 flex flex-wrap gap-1">
         {resource.skills?.slice(0, 4).map((skill) => (
@@ -100,12 +100,12 @@ function ResourceCard({ resource, onToggleSave, onUpdate }) {
         ))}
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-800 pt-3">
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
         <a
           href={resource.url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-indigo-300 hover:text-indigo-200"
+          className="inline-flex items-center gap-1 text-xs font-medium text-accent-300 hover:text-accent-200"
         >
           Open resource <ExternalLink className="h-3 w-3" />
         </a>
@@ -113,7 +113,7 @@ function ResourceCard({ resource, onToggleSave, onUpdate }) {
       </div>
 
       {resource.saved && (
-        <div className="mt-3 space-y-2 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+        <div className="mt-3 space-y-2 rounded-xl border border-line bg-canvas/40 p-3">
           <div>
             <label className="label" htmlFor={`status-${resource.id}`}>Tracking status</label>
             <select
@@ -253,7 +253,7 @@ export default function ResourcesPage() {
       <section className="card card-pad space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <input
               className="input pl-9"
               placeholder="Search by title, provider, or skill…"
@@ -261,18 +261,18 @@ export default function ResourcesPage() {
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
-          <div className="flex rounded-lg border border-slate-800 bg-slate-950/60 p-1">
+          <div className="segmented">
             <button
               type="button"
               onClick={() => setTab('all')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === 'all' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+              className={`segmented-item ${tab === 'all' ? 'segmented-item-active' : ''}`}
             >
               All resources
             </button>
             <button
               type="button"
               onClick={() => setTab('saved')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === 'saved' ? 'bg-slate-800 text-white' : 'text-slate-400'}`}
+              className={`segmented-item ${tab === 'saved' ? 'segmented-item-active' : ''}`}
             >
               Saved{savedCount ? ` (${savedCount})` : ''}
             </button>
@@ -306,7 +306,7 @@ export default function ResourcesPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-slate-500">{items.length} resources shown</span>
+          <span className="text-xs text-subtle">{items.length} resources shown</span>
           {activeFilters && (
             <button type="button" className="link text-xs" onClick={clearFilters}>
               Clear filters

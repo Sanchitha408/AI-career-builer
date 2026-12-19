@@ -50,11 +50,11 @@ function FeedbackResult({ data, onNew }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-bold text-white">Mock interview feedback</h2>
+              <h2 className="text-lg font-bold text-ink">Mock interview feedback</h2>
               <span className="badge badge-slate">{data.difficulty}</span>
               <DemoBadge variant="slate" label="Estimate" />
             </div>
-            <p className="mt-1 text-sm leading-relaxed text-slate-400">{feedback.summary}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{feedback.summary}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className="btn btn-primary btn-sm" onClick={onNew}>
                 <RotateCcw className="h-3.5 w-3.5" /> New session
@@ -66,30 +66,30 @@ function FeedbackResult({ data, onNew }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="card card-pad">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
             <CheckCircle2 className="h-4 w-4 text-emerald-300" /> Strengths
           </h3>
-          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-400">
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
             {(feedback.strengths || []).map((item) => <li key={item}>• {item}</li>)}
           </ul>
         </section>
         <section className="card card-pad">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Lightbulb className="h-4 w-4 text-amber-300" /> Improvements
           </h3>
-          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-400">
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
             {(feedback.improvements || []).map((item) => <li key={item}>• {item}</li>)}
           </ul>
         </section>
       </div>
 
       <section className="card card-pad">
-        <h3 className="mb-3 text-sm font-semibold text-white">Question-by-question</h3>
+        <h3 className="mb-3 text-sm font-semibold text-ink">Question-by-question</h3>
         <div className="space-y-2">
           {(feedback.per_question || []).map((item, index) => {
             const open = openQuestion === item.question_id;
             return (
-              <div key={item.question_id} className="rounded-xl border border-slate-800 bg-slate-950/30">
+              <div key={item.question_id} className="rounded-xl border border-line bg-canvas/30">
                 <button
                   type="button"
                   className="flex w-full items-start justify-between gap-3 px-3.5 py-3 text-left"
@@ -97,35 +97,35 @@ function FeedbackResult({ data, onNew }) {
                 >
                   <div className="min-w-0">
                     <div className="mb-1 flex flex-wrap items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-subtle">
                         Q{index + 1} · {item.type}
                       </span>
                       <StatusBadge status={item.answered === false ? 'missing' : undefined} />
                     </div>
                     <p className="text-xs font-medium text-slate-200">{item.question}</p>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-subtle">
                       {item.answer_words} words · {item.score}/100
                     </p>
                   </div>
-                  {open ? <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" /> : <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />}
+                  {open ? <ChevronUp className="h-4 w-4 shrink-0 text-subtle" /> : <ChevronDown className="h-4 w-4 shrink-0 text-subtle" />}
                 </button>
                 {open && (
-                  <div className="border-t border-slate-800 px-3.5 py-3">
+                  <div className="border-t border-line px-3.5 py-3">
                     {item.excerpt && (
-                      <p className="mb-2 rounded-lg bg-slate-900/70 px-2.5 py-2 text-[11px] italic leading-relaxed text-slate-400">
+                      <p className="mb-2 rounded-lg bg-surface/70 px-2.5 py-2 text-[11px] italic leading-relaxed text-muted">
                         “{item.excerpt}”
                       </p>
                     )}
                     <div className="grid gap-2 sm:grid-cols-2">
                       <div>
                         <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">Worked</p>
-                        <ul className="space-y-1 text-[11px] text-slate-400">
+                        <ul className="space-y-1 text-[11px] text-muted">
                           {item.strengths.length ? item.strengths.map((s) => <li key={s}>• {s}</li>) : <li>No strong signals recorded.</li>}
                         </ul>
                       </div>
                       <div>
                         <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300/80">Improve</p>
-                        <ul className="space-y-1 text-[11px] text-slate-400">
+                        <ul className="space-y-1 text-[11px] text-muted">
                           {item.improvements.length ? item.improvements.map((s) => <li key={s}>• {s}</li>) : <li>Keep the structure used here.</li>}
                         </ul>
                       </div>
@@ -306,8 +306,8 @@ export default function InterviewsPage() {
           <FeedbackResult data={result} onNew={newSession} />
           <section className="card card-pad">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <History className="h-4 w-4 text-indigo-300" /> Practice history
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <History className="h-4 w-4 text-accent-300" /> Practice history
               </h2>
               <button type="button" className="link text-xs" onClick={loadHistory}>Refresh</button>
             </div>
@@ -319,10 +319,10 @@ export default function InterviewsPage() {
           <section className="card card-pad">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-300/80">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-accent-300/80">
                   {session.role_title || roleSlug} · {session.difficulty}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-subtle">
                   Question {current + 1} of {session.questions.length} · {answeredCount} answered
                 </p>
               </div>
@@ -331,8 +331,8 @@ export default function InterviewsPage() {
             <ProgressBar value={((current + 1) / session.questions.length) * 100} className="mt-2" />
 
             <div className="mt-6">
-              <h2 className="text-lg font-semibold leading-relaxed text-white">{question?.prompt}</h2>
-              <p className="mt-1 text-xs text-slate-500">Focus: {question?.focus}</p>
+              <h2 className="text-lg font-semibold leading-relaxed text-ink">{question?.prompt}</h2>
+              <p className="mt-1 text-xs text-subtle">Focus: {question?.focus}</p>
 
               <button
                 type="button"
@@ -355,7 +355,7 @@ export default function InterviewsPage() {
                 value={answers[question?.id] || ''}
                 onChange={(event) => setAnswers({ ...answers, [question.id]: event.target.value })}
               />
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-subtle">
                 {(answers[question?.id] || '').trim().split(/\s+/).filter(Boolean).length} words
               </p>
             </div>
@@ -388,8 +388,8 @@ export default function InterviewsPage() {
 
           <aside className="space-y-4">
             <section className="card card-pad">
-              <h2 className="text-sm font-semibold text-white">Structure reminder</h2>
-              <ul className="mt-2 space-y-2 text-xs leading-relaxed text-slate-400">
+              <h2 className="text-sm font-semibold text-ink">Structure reminder</h2>
+              <ul className="mt-2 space-y-2 text-xs leading-relaxed text-muted">
                 <li>• <span className="text-slate-200">Technical:</span> approach → why → trade-off → verification.</li>
                 <li>• <span className="text-slate-200">Behavioural:</span> situation → task → action → result.</li>
                 <li>• Use “I” for your actions and give the real outcome where you have one.</li>
@@ -399,7 +399,7 @@ export default function InterviewsPage() {
             <section className="card card-pad">
               <div className="mb-2 flex items-center gap-2">
                 <DemoBadge />
-                <h2 className="text-sm font-semibold text-white">Question navigator</h2>
+                <h2 className="text-sm font-semibold text-ink">Question navigator</h2>
               </div>
               <div className="grid grid-cols-4 gap-1.5">
                 {session.questions.map((item, index) => (
@@ -409,17 +409,17 @@ export default function InterviewsPage() {
                     onClick={() => setCurrent(index)}
                     className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
                       index === current
-                        ? 'border-indigo-400/60 bg-indigo-500/15 text-indigo-200'
+                        ? 'border-accent-400/60 bg-accent-500/15 text-accent-200'
                         : (answers[item.id] || '').trim()
                           ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-300'
-                          : 'border-slate-800 bg-slate-950/30 text-slate-500'
+                          : 'border-line bg-canvas/30 text-subtle'
                     }`}
                   >
                     Q{index + 1}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
+              <p className="mt-2 text-[10px] leading-relaxed text-subtle/80">
                 Feedback is a heuristic practice aid, not a real interview result.
               </p>
             </section>
@@ -434,8 +434,8 @@ export default function InterviewsPage() {
           <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
             <section className="card card-pad">
               <div className="mb-4 flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-indigo-300" />
-                <h2 className="text-sm font-semibold text-white">Start a practice session</h2>
+                <MessageSquare className="h-4 w-4 text-accent-300" />
+                <h2 className="text-sm font-semibold text-ink">Start a practice session</h2>
               </div>
               <div className="space-y-4">
                 <div>
@@ -462,14 +462,14 @@ export default function InterviewsPage() {
                         onClick={() => setDifficulty(item.value)}
                         className={`rounded-xl border p-3 text-left transition ${
                           difficulty === item.value
-                            ? 'border-indigo-400/60 bg-indigo-500/10'
-                            : 'border-slate-800 bg-slate-950/30 hover:border-slate-700'
+                            ? 'border-accent-400/60 bg-accent-500/10'
+                            : 'border-line bg-canvas/30 hover:border-line-strong'
                         }`}
                       >
-                        <p className={`text-xs font-semibold ${difficulty === item.value ? 'text-indigo-200' : 'text-slate-300'}`}>
+                        <p className={`text-xs font-semibold ${difficulty === item.value ? 'text-accent-200' : 'text-slate-300'}`}>
                           {item.label}
                         </p>
-                        <p className="mt-0.5 text-[10px] text-slate-500">{item.detail}</p>
+                        <p className="mt-0.5 text-[10px] text-subtle">{item.detail}</p>
                       </button>
                     ))}
                   </div>
@@ -487,18 +487,18 @@ export default function InterviewsPage() {
 
             <section className="card card-pad">
               <div className="mb-3 flex items-center gap-2">
-                <Clock className="h-4 w-4 text-indigo-300" />
-                <h2 className="text-sm font-semibold text-white">How feedback works</h2>
+                <Clock className="h-4 w-4 text-accent-300" />
+                <h2 className="text-sm font-semibold text-ink">How feedback works</h2>
               </div>
-              <ul className="space-y-2 text-xs leading-relaxed text-slate-400">
+              <ul className="space-y-2 text-xs leading-relaxed text-muted">
                 <li>• Technical answers are assessed on focus, reasoning, trade-offs, and verification.</li>
                 <li>• Behavioural answers are checked for STAR-style structure and a concrete result.</li>
                 <li>• Specific, real details score better than generic claims.</li>
                 <li>• You can retake the same role and difficulty to compare progress.</li>
               </ul>
-              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Practice tip</p>
-                <p className="mt-1 text-xs text-slate-400">
+              <div className="mt-4 rounded-xl border border-line bg-canvas/30 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-subtle">Practice tip</p>
+                <p className="mt-1 text-xs text-muted">
                   Answer out loud once, then type the tightened version. The act of speaking exposes gaps that silent
                   writing hides.
                 </p>
@@ -508,10 +508,10 @@ export default function InterviewsPage() {
 
           <section className="card card-pad">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <History className="h-4 w-4 text-indigo-300" /> Practice history
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <History className="h-4 w-4 text-accent-300" /> Practice history
               </h2>
-              {historyLoading && <Loader2 className="h-4 w-4 animate-spin text-slate-500" />}
+              {historyLoading && <Loader2 className="h-4 w-4 animate-spin text-subtle" />}
             </div>
             {renderHistory()}
           </section>
@@ -532,15 +532,15 @@ export default function InterviewsPage() {
       );
     }
     return (
-      <div className="divide-y divide-slate-800">
+      <div className="divide-y divide-line">
         {history.map((item) => (
           <div key={item.id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-slate-200">
                 {item.role_title}
-                <span className="ml-2 text-xs font-normal text-slate-500">{item.difficulty}</span>
+                <span className="ml-2 text-xs font-normal text-subtle">{item.difficulty}</span>
               </p>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-[11px] text-subtle/80">
                 {formatDateTime(item.created_at)} · {item.question_count} questions · {item.status}
               </p>
             </div>
@@ -557,7 +557,7 @@ export default function InterviewsPage() {
               )}
               <button
                 type="button"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-500/10 hover:text-rose-300"
+                className="rounded-lg p-1.5 text-subtle hover:bg-rose-500/10 hover:text-rose-300"
                 onClick={() => removeHistory(item.id)}
                 disabled={deleting === item.id}
                 aria-label="Delete practice session"

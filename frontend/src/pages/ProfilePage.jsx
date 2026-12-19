@@ -194,8 +194,8 @@ export default function ProfilePage() {
         <form id="profile-form" onSubmit={save} className="space-y-4">
           <section className="card card-pad">
             <div className="mb-4 flex items-center gap-2">
-              <User className="h-4 w-4 text-indigo-300" />
-              <h2 className="text-sm font-semibold text-white">Basics</h2>
+              <User className="h-4 w-4 text-accent-300" />
+              <h2 className="text-sm font-semibold text-ink">Basics</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -235,11 +235,11 @@ export default function ProfilePage() {
                   value={form.weekly_hours}
                   onChange={(event) => patch({ weekly_hours: event.target.value })}
                 />
-                <p className="mt-1 text-[11px] text-slate-500">Used for roadmap and simulator duration estimates.</p>
+                <p className="mt-1 text-[11px] text-subtle">Used for roadmap and simulator duration estimates.</p>
               </div>
               <div>
                 <p className="label">Starting point</p>
-                <p className="rounded-xl border border-slate-800 bg-slate-950/40 px-3.5 py-2.5 text-sm text-slate-400">
+                <p className="rounded-xl border border-line bg-canvas/40 px-3.5 py-2.5 text-sm text-muted">
                   {user?.starting_role || 'Not specified'}
                 </p>
               </div>
@@ -249,8 +249,8 @@ export default function ProfilePage() {
           <section className="card card-pad">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <GraduationCap className="h-4 w-4 text-indigo-300" />
-                <h2 className="text-sm font-semibold text-white">Education</h2>
+                <GraduationCap className="h-4 w-4 text-accent-300" />
+                <h2 className="text-sm font-semibold text-ink">Education</h2>
               </div>
               <button
                 type="button"
@@ -268,13 +268,13 @@ export default function ProfilePage() {
               </button>
             </div>
             {form.education.length === 0 && (
-              <p className="rounded-xl border border-dashed border-slate-700 px-4 py-6 text-center text-xs text-slate-500">
+              <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-xs text-subtle">
                 No education added yet.
               </p>
             )}
             <div className="space-y-3">
               {form.education.map((item, index) => (
-                <div key={index} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                <div key={index} className="rounded-xl border border-line bg-canvas/30 p-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <input
                       className="input"
@@ -330,8 +330,8 @@ export default function ProfilePage() {
           <section className="card card-pad">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-white">Skills</h2>
-                <p className="mt-0.5 text-xs text-slate-500">Rate your confidence honestly — this drives the gap analysis.</p>
+                <h2 className="text-sm font-semibold text-ink">Skills</h2>
+                <p className="mt-0.5 text-xs text-subtle">Rate your confidence honestly — this drives the gap analysis.</p>
               </div>
               <button
                 type="button"
@@ -342,7 +342,7 @@ export default function ProfilePage() {
               </button>
             </div>
             {form.skills.length === 0 && (
-              <p className="rounded-xl border border-dashed border-slate-700 px-4 py-6 text-center text-xs text-slate-500">
+              <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-xs text-subtle">
                 Add the skills you already use.
               </p>
             )}
@@ -380,8 +380,8 @@ export default function ProfilePage() {
           </section>
 
           <section className="card card-pad">
-            <h2 className="mb-1 text-sm font-semibold text-white">Interests</h2>
-            <p className="mb-3 text-xs text-slate-500">Used for assessment and copilot personalisation.</p>
+            <h2 className="mb-1 text-sm font-semibold text-ink">Interests</h2>
+            <p className="mb-3 text-xs text-subtle">Used for assessment and copilot personalisation.</p>
             <div className="flex flex-wrap gap-2">
               {INTERESTS.map((interest) => (
                 <button
@@ -399,8 +399,8 @@ export default function ProfilePage() {
           <section className="card card-pad">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-white">Projects</h2>
-                <p className="mt-0.5 text-xs text-slate-500">Portfolio evidence for roles, resumes, and applications.</p>
+                <h2 className="text-sm font-semibold text-ink">Projects</h2>
+                <p className="mt-0.5 text-xs text-subtle">Portfolio evidence for roles, resumes, and applications.</p>
               </div>
               <button
                 type="button"
@@ -419,7 +419,7 @@ export default function ProfilePage() {
             </div>
             <div className="space-y-3">
               {form.projects.map((project, index) => (
-                <div key={index} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                <div key={index} className="rounded-xl border border-line bg-canvas/30 p-3">
                   <div className="grid gap-3">
                     <input
                       className="input"
@@ -458,7 +458,7 @@ export default function ProfilePage() {
                 </div>
               ))}
               {form.projects.length === 0 && (
-                <p className="rounded-xl border border-dashed border-slate-700 px-4 py-6 text-center text-xs text-slate-500">
+                <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-xs text-subtle">
                   No projects yet. The AI Project Mentor can suggest one.
                 </p>
               )}
@@ -467,8 +467,8 @@ export default function ProfilePage() {
 
           <section className="card card-pad">
             <div className="mb-3 flex items-center gap-2">
-              <Link2 className="h-4 w-4 text-indigo-300" />
-              <h2 className="text-sm font-semibold text-white">Links</h2>
+              <Link2 className="h-4 w-4 text-accent-300" />
+              <h2 className="text-sm font-semibold text-ink">Links</h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
@@ -494,8 +494,8 @@ export default function ProfilePage() {
 
           <section className="card card-pad">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-white">Resume text</h2>
-              <Link to="/app/resume" className="text-xs font-medium text-indigo-300 hover:text-indigo-200">
+              <h2 className="text-sm font-semibold text-ink">Resume text</h2>
+              <Link to="/app/resume" className="text-xs font-medium text-accent-300 hover:text-accent-200">
                 Run full analysis
               </Link>
             </div>
@@ -521,22 +521,22 @@ export default function ProfilePage() {
         <aside className="space-y-4">
           <section className="card card-pad">
             <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-indigo-300" />
-              <h2 className="text-sm font-semibold text-white">Account</h2>
+              <Mail className="h-4 w-4 text-accent-300" />
+              <h2 className="text-sm font-semibold text-ink">Account</h2>
             </div>
             <dl className="mt-3 space-y-3 text-xs">
               <div>
-                <dt className="text-slate-500">Email</dt>
+                <dt className="text-subtle">Email</dt>
                 <dd className="mt-0.5 break-all text-slate-200">{user?.email}</dd>
               </div>
               <div>
-                <dt className="text-slate-500">Verification</dt>
+                <dt className="text-subtle">Verification</dt>
                 <dd className="mt-1 flex items-center gap-1.5 text-emerald-300">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Verified email
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Member since</dt>
+                <dt className="text-subtle">Member since</dt>
                 <dd className="mt-0.5 text-slate-200">{formatDate(user?.created_at)}</dd>
               </div>
               {user?.is_admin && (
@@ -552,8 +552,8 @@ export default function ProfilePage() {
 
           <section className="card card-pad">
             <div className="mb-3 flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-indigo-300" />
-              <h2 className="text-sm font-semibold text-white">Progress snapshot</h2>
+              <Briefcase className="h-4 w-4 text-accent-300" />
+              <h2 className="text-sm font-semibold text-ink">Progress snapshot</h2>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {['Saved', 'Applied', 'Interview', 'Selected'].map((status) => (
@@ -566,8 +566,8 @@ export default function ProfilePage() {
               <div className="mt-3 space-y-1.5">
                 {snapshot.applications.slice(0, 3).map((app) => (
                   <div key={app.id} className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="truncate text-slate-400">{app.internship.title}</span>
-                    <span className="shrink-0 text-slate-500">{app.status}</span>
+                    <span className="truncate text-muted">{app.internship.title}</span>
+                    <span className="shrink-0 text-subtle">{app.status}</span>
                   </div>
                 ))}
               </div>
@@ -576,20 +576,20 @@ export default function ProfilePage() {
               Manage applications <ArrowRight className="h-3 w-3" />
             </Link>
 
-            <div className="mt-4 border-t border-slate-800 pt-3">
+            <div className="mt-4 border-t border-line pt-3">
               <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
-                <MessageSquare className="h-3.5 w-3.5 text-indigo-300" /> Mock interview history
+                <MessageSquare className="h-3.5 w-3.5 text-accent-300" /> Mock interview history
               </p>
               {snapshot.interviews.length === 0 ? (
-                <p className="text-[11px] text-slate-500">No sessions yet.</p>
+                <p className="text-[11px] text-subtle">No sessions yet.</p>
               ) : (
                 <div className="space-y-1.5">
                   {snapshot.interviews.slice(0, 3).map((interview) => (
                     <div key={interview.id} className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="truncate text-slate-400">
+                      <span className="truncate text-muted">
                         {interview.role_title} · {interview.difficulty}
                       </span>
-                      <span className={`shrink-0 font-semibold ${interview.score >= 70 ? 'text-emerald-300' : interview.score >= 45 ? 'text-amber-300' : 'text-slate-400'}`}>
+                      <span className={`shrink-0 font-semibold ${interview.score >= 70 ? 'text-emerald-300' : interview.score >= 45 ? 'text-amber-300' : 'text-muted'}`}>
                         {interview.status === 'completed' ? `${interview.score}/100` : 'in progress'}
                       </span>
                     </div>
@@ -607,7 +607,7 @@ export default function ProfilePage() {
               <DemoBadge />
               <span className="text-xs font-semibold text-slate-200">Data & privacy</span>
             </div>
-            <ul className="space-y-2 text-[11px] leading-relaxed text-slate-500">
+            <ul className="space-y-2 text-[11px] leading-relaxed text-subtle">
               <li>• Progress, notes, resumes, chats, and applications are scoped to your user account.</li>
               <li>• Admin tools are restricted to accounts with the admin flag.</li>
               <li>• Resume files are parsed in the backend and are not sent to third parties by default.</li>
@@ -616,8 +616,8 @@ export default function ProfilePage() {
           </section>
 
           <section className="card card-pad">
-            <h2 className="text-sm font-semibold text-white">Keep it current</h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+            <h2 className="text-sm font-semibold text-ink">Keep it current</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">
               Update skills after each project, and re-run the assessment when your interests shift. Profiles are
               living documents, not one-time forms.
             </p>
